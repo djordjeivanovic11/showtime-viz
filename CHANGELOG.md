@@ -7,9 +7,9 @@
   from GitHub, a plugin icon, and a citation file.
 - Write-up revised for clarity (7 December): links to the repository and the plugin at the top, a plainer opening
   on how frames and the cache work, each point said once, clearer tables, and a birthday poster drawn by the same
-  renderer (Figure 2, names and address changed). `scripts/course_blog.py` regenerates the course-blog copy.
+  renderer (Figure 2, names and address changed).
 
-## 0.2.0 (2026-12-06), the CS2680 final release
+## 0.2.0 (2026-12-06)
 
 - The `pixel-studio` plugin: the pixel-space toolkit (framebuffer runtime, beat-sheet planner, lit pixel art and
   distance-function 3D kit with 288 2D assets and 75 3D models, worker-thread renderer with frame cache, browser

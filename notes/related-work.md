@@ -1,6 +1,6 @@
 # Related work and the gap
 
-CS2680 final project, product track. Notes on existing work and the gap, written 2026-12-03 and used for the blog's related-work section.
+Notes on existing work and the gap, written 2026-12-03 and used for the blog's related-work section.
 
 **Our task, stated once.** Input: one "why" question about the world (for example "why are cat pupils
 slits?"). Output: a finished vertical video (1080x1920, 60 fps, about 60-75 s) with full narration,
@@ -259,7 +259,7 @@ viewing, and none reports per-beat edit cost or bit-identical re-render.
   reviewer agents (`skills/*/references/review*.md`) are LLM judges and inherit these biases; the
   evaluation must report their agreement with the human count, not assume it.
 
-## 7. Agent harness and context engineering (course-relevant)
+## 7. Agent harness and context engineering
 
 - **Agent Skills (Anthropic, 2025)**: skills are folders loaded by progressive disclosure: only name and
   description sit in context until the task needs the body

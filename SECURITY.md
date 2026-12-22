@@ -3,7 +3,7 @@
 ## Reporting a problem
 
 Please report security problems privately, through GitHub's
-[private vulnerability reporting](https://github.com/djordjeivanovic11/cs2680-showtime/security/advisories/new),
+[private vulnerability reporting](https://github.com/djordjeivanovic11/showtime-viz/security/advisories/new),
 not in a public issue. Include what you found, how to reproduce it and what it could affect. I'll reply within a
 week.
 

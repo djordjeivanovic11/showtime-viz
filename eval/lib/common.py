@@ -1,4 +1,4 @@
-"""Shared paths, the frozen held-out questions, and small helpers for the CS2680 evaluation kit.
+"""Shared paths, the frozen held-out questions, and small helpers for the evaluation kit.
 
 Standard library only. Every script in eval/ imports this module; nothing here calls a network API,
 renders a frame or spends credits.
@@ -16,7 +16,7 @@ COURSE = os.path.dirname(EVAL)                     # repo root
 ROOT = COURSE                                      # repo root
 DATA = os.path.join(COURSE, "data")
 FIGURES = os.path.join(COURSE, "figures")
-ABLATION = os.environ.get("CS2680_ABLATION") or os.path.join(EVAL, "ablation")  # runner output root; override for tests
+ABLATION = os.environ.get("SHOWTIME_ABLATION") or os.path.join(EVAL, "ablation")  # runner output root; override for tests
 RUNS = os.path.join(ABLATION, "runs")
 SCORES = os.path.join(ABLATION, "scores")
 HELDOUT_MD = os.path.join(EVAL, "heldout-questions.md")

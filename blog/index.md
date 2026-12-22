@@ -2,16 +2,14 @@
 layout: post
 title: "Showtime: ask a question, get a minute-long animated explainer"
 subtitle: "JavaScript in, video out: Claude Code writes the code that draws every frame."
-course: "CS2680 Modern AI Systems: Agents and System Optimizations"
-track: product
 authors: "Djordje Ivanovic"
 date: 2026-12-08
 ---
 
 **Repository, with the plugin, the data and every experiment:**
-[github.com/djordjeivanovic11/cs2680-showtime](https://github.com/djordjeivanovic11/cs2680-showtime). The plugin
-itself is in [`pixel-studio/`](https://github.com/djordjeivanovic11/cs2680-showtime/tree/main/pixel-studio); install
-it in Claude Code with `/plugin marketplace add djordjeivanovic11/cs2680-showtime`, then
+[github.com/djordjeivanovic11/showtime-viz](https://github.com/djordjeivanovic11/showtime-viz). The plugin
+itself is in [`pixel-studio/`](https://github.com/djordjeivanovic11/showtime-viz/tree/main/pixel-studio); install
+it in Claude Code with `/plugin marketplace add djordjeivanovic11/showtime-viz`, then
 `/plugin install pixel-studio@showtime`. The films are at [whyarcade.com](https://whyarcade.com).
 
 <img src="figures/fig00_shrimp_frame.png" alt="A finished frame from the pistol-shrimp film: a lit pixel-art shrimp beside a glowing bubble, with the live number 1,170 in the top corner and the label 'bubble'." width="300">
@@ -67,7 +65,7 @@ I also gave the same question to three online video tools: Fliki, Pictory and He
   text readable. On a sheet of stills it looks like a broken frame. With the band cut off every film, the judge ranked
   the plugin's films best on average.
 
-The sections follow the course's eight questions, from the gap to how I used AI. Figure 1 shows twelve of the films.
+The sections run from the gap to how I used AI. Figure 1 shows twelve of the films.
 
 ![Twelve film covers: owl, octopus, chameleon, zebra, giraffe, rubber ducks, Saturn, Neptune, move 37, Yugo,
 roller coaster, Pisa, each labelled with its length in seconds.](figures/fig03_covers.png)
@@ -339,7 +337,7 @@ for each question. It saw the sheets without the setup.
 
 ### The by-hand baseline
 
-The course's second product baseline is the task done by hand, timed. Here that means a person drawing and animating
+The second baseline is the task done by hand, timed. Here that means a person drawing and animating
 a lit 3D pixel-art film frame by frame. That takes a trained animator, and I can't draw: timing my own attempt would
 measure my drawing, not the workflow. So the by-hand baseline is what professionals charge, from the published prices
 in Section 1.
@@ -607,7 +605,7 @@ the look I set out to make. Right: frame 1,860 of the real film.*
 
 ## 7. Links
 
-- **Code, data and evaluation:** [github.com/djordjeivanovic11/cs2680-showtime](https://github.com/djordjeivanovic11/cs2680-showtime).
+- **Code, data and evaluation:** [github.com/djordjeivanovic11/showtime-viz](https://github.com/djordjeivanovic11/showtime-viz).
   A fresh clone passed `npm ci`, 365 tests and the determinism check on 5 December. The picture test is in
   `eval/video/`: the plan, both prompts, every run's session log and the code it wrote, the key, the scores,
   `compare.html`, and the online tools' stills and prompt in `eval/video/tools/`.
@@ -618,8 +616,8 @@ the look I set out to make. Right: frame 1,860 of the real film.*
 - **Render one yourself**, with no API key (the full rubber-ducks film took 9 minutes on my laptop):
 
 ```bash
-git clone https://github.com/djordjeivanovic11/cs2680-showtime.git
-cd cs2680-showtime/pixel-studio && npm ci
+git clone https://github.com/djordjeivanovic11/showtime-viz.git
+cd showtime-viz/pixel-studio && npm ci
 mkdir ../demo-project && cd ../demo-project && git init
 node ../pixel-studio/scripts/init.mjs --examples
 node toolkits/pixel-space/render/render.mjs films/why-arcade/rubber-ducks --no-remote
@@ -644,7 +642,7 @@ weak ones and approved every post. Most rules in the skills came from me watchin
 
 **Where it helped.** About 85 of the 107 films were finished in three days on a render pool, a set of rented cloud
 machines rendering films in parallel. I couldn't have written that much scene code, research and checking by hand in
-a semester.
+a few months.
 
 **Where it misled me, and how I caught it.**
 

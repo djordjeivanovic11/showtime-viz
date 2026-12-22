@@ -23,7 +23,7 @@ node /path/to/pixel-studio/scripts/init.mjs --channel my-channel
 to `channels/_persona/`, and the house rules to `CLAUDE.md`. Then, in Claude Code inside `my-films/`:
 
 ```
-/plugin marketplace add djordjeivanovic11/cs2680-showtime
+/plugin marketplace add djordjeivanovic11/showtime-viz
 /plugin install pixel-studio@showtime
 ```
 

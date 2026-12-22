@@ -1,6 +1,6 @@
 # Held-out questions (written 2026-12-03; frozen at the first commit that contains this file)
 
-CS2680 final, product track. These 12 "why" questions were chosen on Thu 2026-12-03 at about 12:45 EST, while the
+These 12 "why" questions were chosen on Thu 2026-12-03 at about 12:45 EST, while the
 studio repository's HEAD was `f236f5b5`, before any run and before any answer key existed. Six of them (H01-H06)
 were used: they are the workload of the 90-run comparison of Full / No hooks / No gates / Bare / Alone
 (`ablation/RESULTS.md`). H07-H12 were never run. The arms' worktrees checked out `f236f5b5`, the code under test.

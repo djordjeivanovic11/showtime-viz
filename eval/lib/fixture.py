@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a plumbing-test fixture of fake runs from existing films, so the scorers can be tested without a run.
 
-    CS2680_ABLATION=/some/scratch/dir python3 -I eval/lib/fixture.py
+    SHOWTIME_ABLATION=/some/scratch/dir python3 -I eval/lib/fixture.py
 
 FIXTURE ONLY. The film behind each fake run answers a different question than the run id says, and no model was
 called. Nothing made from a fixture is a result; the script refuses to write into the real eval/ablation folder.
@@ -34,8 +34,8 @@ def dump(film):
 
 
 def main():
-    if not os.environ.get("CS2680_ABLATION") or os.path.abspath(C.ABLATION) == os.path.join(C.EVAL, "ablation"):
-        raise SystemExit("set CS2680_ABLATION to a scratch folder; the fixture never writes into eval/ablation")
+    if not os.environ.get("SHOWTIME_ABLATION") or os.path.abspath(C.ABLATION) == os.path.join(C.EVAL, "ablation"):
+        raise SystemExit("set SHOWTIME_ABLATION to a scratch folder; the fixture never writes into eval/ablation")
     os.makedirs(C.RUNS, exist_ok=True)
     for rid, slug in REPO_RUNS.items():
         src = os.path.join(C.ROOT, "films", "why-arcade", slug)

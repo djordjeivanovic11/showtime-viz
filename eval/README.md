@@ -10,7 +10,7 @@ on `claude-opus-5-5`. Every run is isolation-checked and saved in full under `ab
 [`ablation/README.md`](ablation/README.md). **Every grade is by a model of the same family as the systems under
 test; no person has graded.**
 
-Commands run from the repository root (`cs2680-showtime/`).
+Commands run from the repository root (`showtime-viz/`).
 
 ## What is measured, and by which script
 
@@ -162,11 +162,11 @@ header; none is pending now.
 calling a model. It refuses to write into `eval/ablation/`. Nothing made from a fixture is a result.
 
 ```bash
-export CS2680_ABLATION=/tmp/cs2680-fixture
+export SHOWTIME_ABLATION=/tmp/showtime-fixture
 python3 -I eval/lib/fixture.py && python3 -I eval/transcript.py && python3 -I eval/score_scanners.py
 python3 -I eval/factcheck.py make && python3 -I eval/pairwise.py make && python3 -I eval/pairwise.py judge --dry-run
-uv run --no-project --with matplotlib==3.11.2 python -I eval/figures/make_figures.py --out /tmp/cs2680-figtest
-unset CS2680_ABLATION
+uv run --no-project --with matplotlib==3.11.2 python -I eval/figures/make_figures.py --out /tmp/showtime-figtest
+unset SHOWTIME_ABLATION
 ```
 
 ## Files

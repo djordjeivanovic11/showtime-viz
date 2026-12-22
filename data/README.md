@@ -23,7 +23,7 @@ columns are dry-run ceilings. Private fields (voice ids, request ids, post ids, 
 
 **Review verdicts:** in `reviews.csv` and `review_faults.csv`, "ready for the owner" is the label the review agent wrote
 for a film it judged ready to ship. Review text kept as written in `films.csv` and `review_faults.csv` also says
-"the owner"; that is me, the author. Paths such as `course/cs2680-final/` in `summary.json` and `raw/harvest.log` are the
+"the owner"; that is me, the author. Paths in `summary.json` and `raw/harvest.log` are the
 folder the harvest ran in, kept as machine output.
 
 **Instagram:** platform.csv and platform_account.csv come from one read on 2026-11-17 23:04 UTC. A later re-read

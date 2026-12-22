@@ -1,6 +1,6 @@
 # Showtime: ask a question, get a one-minute animated explainer
 
-[![test](https://github.com/djordjeivanovic11/cs2680-showtime/actions/workflows/test.yml/badge.svg)](https://github.com/djordjeivanovic11/cs2680-showtime/actions/workflows/test.yml)
+[![test](https://github.com/djordjeivanovic11/showtime-viz/actions/workflows/test.yml/badge.svg)](https://github.com/djordjeivanovic11/showtime-viz/actions/workflows/test.yml)
 
 Showtime is a Claude Code plugin that turns a "why" question into a finished 60-second vertical film
 (1080 x 1920, 60 fps) with sourced facts, narration, music and sound. Claude Code writes text files: a
@@ -13,8 +13,6 @@ It made 107 finished films during development; five were posted as Instagram Ree
 **See what it makes: [whyarcade.com](https://whyarcade.com)** (the films' site, which links to
 [@whyarcade](https://www.instagram.com/whyarcade/) on Instagram). Four films on YouTube: [why do cats land on their feet?](https://www.youtube.com/watch?v=Nrpfcp1nNeM), [why is this shrimp hotter than lava?](https://www.youtube.com/watch?v=BQVAE3Nx33A), [why did america's cheapest car vanish?](https://www.youtube.com/watch?v=_9D2WFgEEjw) and [why do gta's cops never let go?](https://www.youtube.com/watch?v=jS1HIhGK70k).
 The Yugo film is one of the five examples in this repository, so you can also render it yourself (below).
-
-This repository is the final project for CS2680 Modern AI Systems (Harvard, Fall 2026, product track).
 
 - **Write-up:** [`blog/index.md`](blog/index.md)
 - **Poster:** [`poster/poster.pdf`](poster/poster.pdf) (36 x 24 in;
@@ -68,7 +66,7 @@ of the same family; no person has graded yet.** Details, and where Showtime did 
 | [`eval/`](eval/) | The picture test ([`eval/video/`](eval/video/): plan, runner, 18 run logs, blind sheets, ratings) and the script test: frozen questions, the runner, all 90 run logs ([guide](eval/ablation/README.md)), grading and analysis ([guide](eval/README.md)) |
 | [`data/`](data/) | Raw measurements from the 107-film catalogue ([column guide](data/README.md)) |
 | [`scripts/`](scripts/), [`figures/`](figures/) | The scripts that harvest, summarize and draw ([guide](scripts/README.md)); the experiment figures ([guide](figures/README.md)) |
-| [`notes/`](notes/), [`demo/`](demo/) | Architecture, costs, related work and references ([guide](notes/README.md)); the poster-session demo ([guide](demo/README.md)) |
+| [`notes/`](notes/) | Architecture, costs, related work and references ([guide](notes/README.md)) |
 | [`PROJECT.md`](PROJECT.md), [`REPO.md`](REPO.md) | Index of the project files; how to reproduce each number, with the machine and versions, and what cannot be re-run |
 
 ## Install (about 5 minutes, no API keys)
@@ -77,8 +75,8 @@ You need Node.js 20 or newer, Python 3, and ffmpeg with libx264 (`brew install f
 I used are in [`REPO.md` §2](REPO.md).
 
 ```bash
-git clone https://github.com/djordjeivanovic11/cs2680-showtime.git
-cd cs2680-showtime/pixel-studio
+git clone https://github.com/djordjeivanovic11/showtime-viz.git
+cd showtime-viz/pixel-studio
 npm ci
 npm test            # 365 tests (203 Node, 162 Python), about 7 s, no video drawn
 
@@ -148,8 +146,8 @@ The ready-made objects (a picture of every 2D asset, a list of the 3D models, th
 Step by step, with every command: [`pixel-studio/FIRST-FILM.md`](pixel-studio/FIRST-FILM.md). In short, a new film needs more than the examples:
 
 - **Claude Code**, with the `pixel-studio` plugin installed, started in your project folder. Install it straight
-  from GitHub with `/plugin marketplace add djordjeivanovic11/cs2680-showtime`, then
-  `/plugin install pixel-studio@showtime` (or, from a local clone, `/plugin marketplace add ./cs2680-showtime`). Then
+  from GitHub with `/plugin marketplace add djordjeivanovic11/showtime-viz`, then
+  `/plugin install pixel-studio@showtime` (or, from a local clone, `/plugin marketplace add ./showtime-viz`). Then
   `/why-film <a "why" question>` runs one film through research, beat sheet, scenes, sound and render, loading
   the right skills at each stage, and stops for your review. The house rules it follows are in the project's
   `CLAUDE.md`.

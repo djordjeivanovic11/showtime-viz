@@ -1,4 +1,4 @@
-# Architecture map: Showtime / Why Arcade (CS2680 final, product track)
+# Architecture map: Showtime / Why Arcade
 
 Written 2026-12-03 from the private studio repository (branch `creativity-character-gimli-glider`, clean tree at
 start), not from this repository: paths such as `ops/`, `docs/`, `.claude/`, `CLAUDE.md` and `films/why-arcade/` are in that

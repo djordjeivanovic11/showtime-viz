@@ -1,7 +1,6 @@
 # Showtime: project index
 
-CS2680 Modern AI Systems, Harvard, Fall 2026, product track. Install and quick start are in the
-[README](README.md); this file indexes the folders. The product itself is in [`pixel-studio/`](pixel-studio/).
+Install and quick start are in the [README](README.md); this file indexes the folders. The product itself is in [`pixel-studio/`](pixel-studio/).
 
 | What | Where |
 |---|---|
@@ -15,7 +14,6 @@ CS2680 Modern AI Systems, Harvard, Fall 2026, product track. Install and quick s
 | Scripts that harvest, summarize and draw | [`scripts/`](scripts/) ([guide](scripts/README.md)) |
 | Notes: architecture, costs, related work, references, evidence | [`notes/`](notes/) ([guide](notes/README.md)) |
 | Contributing, security, conduct, changes, citation | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`CHANGELOG.md`](CHANGELOG.md), [`CITATION.cff`](CITATION.cff); CI in [`.github/workflows/test.yml`](.github/workflows/test.yml) |
-| Live demo for the poster session | [`demo/`](demo/) ([guide](demo/README.md)); script in [`demo/script.md`](demo/script.md) |
 
 ## What depends on files outside this repository
 

@@ -1,5 +1,5 @@
 # needs the author's machine; outputs are committed in data/ (the film covers and frames come from the private studio's rendered films)
-"""Blog figure set for the CS2680 final (blog/figures/).
+"""Blog figure set (blog/figures/).
 
 Run from the repo root:
     uv run --no-project --with matplotlib --with pillow --with "qrcode[pil]" \

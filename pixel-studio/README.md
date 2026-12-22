@@ -86,11 +86,11 @@ From a local folder (this one, or a clone of it):
 ```
 
 Straight from GitHub (this folder is `pixel-studio/` inside
-[github.com/djordjeivanovic11/cs2680-showtime](https://github.com/djordjeivanovic11/cs2680-showtime), whose root holds
+[github.com/djordjeivanovic11/showtime-viz](https://github.com/djordjeivanovic11/showtime-viz), whose root holds
 the marketplace):
 
 ```
-/plugin marketplace add djordjeivanovic11/cs2680-showtime
+/plugin marketplace add djordjeivanovic11/showtime-viz
 /plugin install pixel-studio@showtime
 ```
 

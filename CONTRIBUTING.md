@@ -1,7 +1,6 @@
 # Contributing to Showtime
 
-Thanks for wanting to help. Showtime is a Claude Code plugin (`pixel-studio/`) plus the evaluation and write-up of a
-course project. Contributions to the plugin are most welcome: new drawing assets, renderer fixes, better checks,
+Thanks for wanting to help. Showtime is a Claude Code plugin (`pixel-studio/`) plus its evaluation and write-up. Contributions to the plugin are most welcome: new drawing assets, renderer fixes, better checks,
 clearer skills, bug reports and example films.
 
 ## Get set up
@@ -9,8 +8,8 @@ clearer skills, bug reports and example films.
 You need Node.js 20 or newer, Python 3.11 or newer and ffmpeg with libx264.
 
 ```bash
-git clone https://github.com/djordjeivanovic11/cs2680-showtime.git
-cd cs2680-showtime/pixel-studio
+git clone https://github.com/djordjeivanovic11/showtime-viz.git
+cd showtime-viz/pixel-studio
 npm ci
 npm test        # about 8 s; draws no video, needs no key or network
 ```

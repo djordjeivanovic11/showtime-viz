@@ -8,7 +8,7 @@ authors:
 version: 0.2.0
 date-released: 2026-12-06
 license: Apache-2.0
-repository-code: "https://github.com/djordjeivanovic11/cs2680-showtime"
+repository-code: "https://github.com/djordjeivanovic11/showtime-viz"
 url: "https://whyarcade.com"
 keywords:
   - claude code

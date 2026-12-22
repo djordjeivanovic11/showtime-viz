@@ -1,6 +1,6 @@
 # The online tools on the boomerang question (run 6 December 2026)
 
-Baseline 1 for the product track: the strongest existing tools, run on my task. I ran Fliki, Pictory and HeyGen
+Baseline 1: the strongest existing tools, run on my task. I ran Fliki, Pictory and HeyGen
 by hand in a browser, on their free plans, on the boomerang question from the picture test. Each got the detailed
 prompt below, the closest these tools have to the long prompt Claude Code got. I accepted every default and edited
 nothing.

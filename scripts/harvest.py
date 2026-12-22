@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # needs the author's machine; outputs are committed in data/
-"""Harvest the evidence already in the Showtime repo into CSVs for the CS2680 final project.
+"""Harvest the evidence already in the Showtime repo into CSVs in data/.
 
     python3 -I scripts/harvest.py                 # everything (about 2-4 min, no renders)
     python3 -I scripts/harvest.py --skip-gates    # films, platform, render, reviews only
