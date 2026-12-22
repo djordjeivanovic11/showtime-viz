@@ -1,6 +1,7 @@
 # pixel-studio (Claude Code plugin)
 
-A Claude Code plugin that turns a "why" question into a **60-second vertical film (1080x1920, 60 fps)**: lit and
+A Claude Code plugin that turns a "why" question into a **film at 60 fps, vertical (1080x1920) for Shorts, Reels and
+TikTok or landscape (1920x1080) for YouTube, at any length**: lit and
 3D pixel art drawn in code, one exact sourced number, music, sound effects, a few on-screen words and a light
 narrator. Output is an **MP4 with sound**; any finished film can also be exported as a **PPTX or PDF show**, and
 the plugin builds **PPTX study decks** (`pixel-deck`).

@@ -1,6 +1,7 @@
 # Make your first film
 
-This guide takes you from an empty folder to your own 60-second film. Watch an example first (the
+This guide takes you from an empty folder to your own film (the examples are about a minute and vertical; see
+"Landscape and length" below for YouTube and longer films). Watch an example first (the
 repository README shows how): it shows what "done" looks like.
 
 ## What you need
@@ -23,9 +24,9 @@ In Claude Code inside `my-films/`:
 ```
 /plugin marketplace add djordjeivanovic11/showtime-viz
 /plugin install pixel-studio@showtime
-```
 /pixel-studio:setup --channel my-channel
 /clear
+```
 
 The install is once per machine; `setup` is once per project folder. It links the toolkit and skills, copies
 the channel files to `channels/my-channel/`, the narrator settings to `channels/_persona/` and the house rules
@@ -81,9 +82,20 @@ estimated). The Claude Code work, priced at API rates, was a median of $5.35 per
 node toolkits/pixel-space/tools/short.mjs films/my-channel/<slug>
 ```
 
-One command: timing plan, sound mix (-14 LUFS), render (1080x1920, 60 fps), checks, covers, captions. It is
-cached per step, never posts and never spends. The render draws every frame, so the first one takes a while
+One command: timing plan, sound mix (-14 LUFS), render (1080x1920 or 1920x1080, 60 fps), checks, covers, captions.
+It is cached per step, never posts and never spends. The render draws every frame, so the first one takes a while
 (see the README for a measured time); `--encoder vt` speeds up drafts on a Mac.
+
+### Landscape and length
+
+- **YouTube (landscape):** put `format: "landscape"` in `short.js`. The film is drawn on a 640x360 canvas and
+  upscaled x3 to 1920x1080; the words, the live number and the mark move to a landscape layout, and the covers step
+  writes a YouTube thumbnail (`out/covers/youtube.png`, 1920x1080, and `youtube-1280.png`). Scenes that place
+  things with `g.width` and `g.height` work in both formats; anything placed by fixed coordinates has to be laid out
+  for the wider frame. Leave `format` out (or `"vertical"`) for Shorts, Reels and TikTok.
+- **Any length:** a film is as long as its beats add up to; nothing caps it at a minute. The checks that depend on
+  length scale with it (the narration's word budget, the window where the number lands, the contact sheet's
+  spacing). For a long film, add beats rather than stretching them: each beat is one plate or one spoken line.
 
 ## 6. Review it yourself
 

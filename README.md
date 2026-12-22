@@ -1,9 +1,11 @@
-# Showtime: ask a question, get a one-minute animated explainer
+# Showtime: ask a question, get an animated explainer
 
 [![test](https://github.com/djordjeivanovic11/showtime-viz/actions/workflows/test.yml/badge.svg)](https://github.com/djordjeivanovic11/showtime-viz/actions/workflows/test.yml)
 
-Showtime is a Claude Code plugin that turns a "why" question into a finished 60-second vertical film
-(1080 x 1920, 60 fps) with sourced facts, narration, music and sound. Claude Code writes text files: a
+Showtime is a Claude Code plugin that turns a "why" question into a finished film at 60 fps with sourced facts,
+narration, music and sound: vertical (1080 x 1920) for YouTube Shorts, Instagram Reels and TikTok, or landscape
+(1920 x 1080) for YouTube, at whatever length the story needs. One line in a film's `short.js`
+(`format: "landscape"`) picks the frame; the length is the sum of its beats. Claude Code writes text files: a
 source ledger, a beat sheet, and JavaScript scenes. A deterministic renderer then draws every frame from
 that code: the same time `t` always gives the same picture, and the on-screen number is typed text with a
 ledger row behind it. No generated images or stock footage.
@@ -41,7 +43,8 @@ The Yugo film is one of the five examples in this repository, so you can also re
 with the plugin, without it but with a long prompt spelling out its method, and with the task alone. All 18 films
 came out at spec. A model rating stills one film at a time scored the setups about the same (would post: 2.67, 2.83,
 2.67 of 5). Side by side it ranked the plugin's films last as rendered (mean rank 2.83), naming the dark strip the
-plugin draws under the platforms' caption area, and first once that strip was cut from every film (1.58). Watching them side by side (setups known), the plugin's films have the best light and colour, the long
+plugin drew under the platforms' caption area, and first once that strip was cut from every film (1.58). The strip
+has since been removed from the plugin. Watching them side by side (setups known), the plugin's films have the best light and colour, the long
 prompt comes close, the short prompt is much weaker. On the boomerang question, Fliki, Pictory and HeyGen (free plans, same detailed
 prompt) made none of the film asked for: Fliki and HeyGen gave 720p, 36-40 s watermarked videos of flat sprites or no
 pixels at all, and Pictory wouldn't export; the model judge scored the plugin's film at or above each of them on every item
@@ -155,7 +158,7 @@ so a second render is quick; delete that folder when you are done. A finished fi
 
 ## What it can make
 
-- **By default: lit 3D pixel art.** Vertical 60-second films where heroes and sets are 3D models shaded as pixel
+- **By default: lit 3D pixel art.** Films where heroes and sets are 3D models shaded as pixel
   art (light, shadow, fog, bloom), with crisp words and a live number on top. That is the house style of every
   example and of the 107 films.
 - **On request: flat 8-bit and 16-bit style.** The kit also holds 288 flat pixel-art assets (sprites, rooms,
