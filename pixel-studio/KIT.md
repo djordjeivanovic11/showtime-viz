@@ -1,6 +1,6 @@
 # The kit: ready-made objects from 107 films
 
-Every film the studio made added what it needed to a shared kit, so a new film starts with hundreds of objects
+Each of the first 107 films added what it needed to a shared kit, so a new film starts with hundreds of objects
 already drawn. Every asset is code: parametric (size, colour, pose, expression), seeded (the same seed always
 draws the same thing) and time-aware (it moves with `t`), so one asset gives many variations. Import it from
 `toolkits/pixel-space/kit/index.js` (2D) or the `kit/sdf-*.js` file (3D).

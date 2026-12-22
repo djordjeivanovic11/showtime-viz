@@ -1,9 +1,0 @@
-{
-  "metrics": {
-    "words": 50,
-    "plates": 10,
-    "words per plate": 5.0,
-    "longest plate": 8
-  },
-  "issues": []
-}

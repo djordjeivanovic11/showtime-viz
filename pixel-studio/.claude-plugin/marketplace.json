@@ -3,6 +3,6 @@
   "description": "Marketplace for the pixel-studio plugin (the `pixel-studio/` folder of this repository).",
   "owner": { "name": "Djordje Ivanovic" },
   "plugins": [
-    { "name": "pixel-studio", "source": "./", "description": "Lit pixel-art 60-second films as MP4, PPTX/PDF shows and decks, with the toolkit, all skills and five example films." }
+    { "name": "pixel-studio", "source": "./", "description": "Pixel-art explainer films drawn in code, vertical or landscape, as MP4 with a narrator and music; PPTX/PDF shows and study decks; the toolkit, all skills and five example films." }
   ]
 }

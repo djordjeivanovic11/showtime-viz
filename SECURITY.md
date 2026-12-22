@@ -10,8 +10,9 @@ week.
 ## What to know before you run the plugin
 
 - **Hooks run local commands.** `pixel-studio/hooks/hooks.json` makes Claude Code run the plugin's own Node and
-  Python scripts at session start and after edits (they print guidance and run free checks). Read that file before
-  you install the plugin, as you would for any plugin.
+  Python scripts at session start and after edits (they print guidance and run free checks). They run only in a
+  folder set up with `/pixel-studio:setup`. Read that file before you install the plugin, as you would for any
+  plugin.
 - **Keys stay in `.env`.** The only key the plugin uses is `ELEVENLABS_API_KEY`, read from `.env` in your project.
   `.env` is ignored by git. Never commit it, and never paste a key into a film's files or an issue.
 - **Spending asks first.** Every step that calls ElevenLabs prints a dry-run estimate and waits for your yes.

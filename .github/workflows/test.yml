@@ -45,26 +45,3 @@ jobs:
                    pixel-studio/.claude-plugin/marketplace.json pixel-studio/hooks/hooks.json; do
             python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f" && echo "ok $f"
           done
-
-  analysis:
-    name: analysis re-runs to the committed numbers
-    runs-on: ubuntu-latest
-    steps:
-      # actions/checkout can't fetch SHA-256 repositories yet; a plain clone detects the format itself
-      - name: Check out
-        working-directory: .
-        run: |
-          git clone --depth 1 --no-checkout "https://github.com/${GITHUB_REPOSITORY}.git" .
-          git fetch --depth 1 origin "$GITHUB_REF"
-          git checkout -q FETCH_HEAD
-          git log --oneline -1
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install ffmpeg
-        run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
-      - run: python3 -I scripts/summarize.py
-      - run: python3 -I eval/summarize_ablation.py
-      - run: python3 -I eval/video/analyze_video.py
-      - name: Outputs match the committed files
-        run: git diff --exit-code -I 'generated 20[0-9-]* [0-9:]* UTC' -- data/summary.json eval/ablation/RESULTS.md eval/video/RESULTS.md

@@ -47,7 +47,7 @@ Load the skills with the Skill tool before each stage, and tell any subagent whi
 
 ## Guardrails
 
-- "The owner" is you, the person running the studio. Never spend ElevenLabs credits (voice, music, effects)
+- "The owner" is you, the person making the films. Never spend ElevenLabs credits (voice, music, effects)
   without printing the dry-run estimate first and getting the owner's yes.
 - Nothing is posted anywhere by these tools; the owner reviews and uploads.
 - Never commit secrets; keep `ELEVENLABS_API_KEY` in `.env` (git-ignored) or the environment.

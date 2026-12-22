@@ -1,15 +1,15 @@
 # Make your first film
 
-This guide takes you from an empty folder to your own film (the examples are about a minute and vertical; see
-"Landscape and length" below for YouTube and longer films). Watch an example first (the
-repository README shows how): it shows what "done" looks like.
+This guide takes you from an empty folder to your own film. The examples are about a minute long and vertical;
+"Landscape and length" below covers YouTube and longer films. Watching an example first (the repository README
+shows how) tells you what "done" looks like.
 
 ## What you need
 
 | | Needed for | Notes |
 |---|---|---|
 | Node.js 20+, Python 3, ffmpeg with libx264 | everything | `brew install ffmpeg` on macOS |
-| Claude Code | writing the film (research, beat sheet, scenes) | the films were made mostly with Claude Opus 5.5; use it to match what was measured |
+| Claude Code | writing the film (research, beat sheet, scenes) | the films so far were made mostly with Claude Opus 5.5; other models are untested |
 | An ElevenLabs API key | the narrator, the music, sound effects | put `ELEVENLABS_API_KEY=...` in the project's `.env`; check that your plan includes music |
 | A Mac (optional) | the free scratch voice | before you pay for the narrator, lines are timed with macOS `say`; elsewhere, generate the real voice to time them |
 
@@ -43,13 +43,13 @@ house rules. Without Claude Code, from a clone: `node /path/to/pixel-studio/scri
   (`j08RBkJwvXYv5AZ961JE`). If your account rejects that id, add the voice to *My Voices* in ElevenLabs, or put
   any voice id you like here.
 
-The command files (`/why-film`) say `films/why-arcade/`; tell Claude your channel id, or keep the default id
-`why-arcade` while you learn.
+The commands (`/pixel-studio:why-film`) say `films/why-arcade/`, so tell Claude your channel id, or keep the
+default id `why-arcade` while you learn.
 
 ## 3. Write the film with Claude
 
 ```
-/why-film why do cats always land on their feet?
+/pixel-studio:why-film why do cats always land on their feet?
 ```
 
 Claude loads the skills stage by stage and writes, in `films/<channel>/<slug>/`:
@@ -72,9 +72,9 @@ node skills/score-and-sfx/scripts/short-music.mjs films/my-channel/<slug>       
 node skills/score-and-sfx/scripts/short-music.mjs films/my-channel/<slug> --generate --yes
 ```
 
-Sound effects come from `skills/score-and-sfx` (the studio's own effect library is not included, so new effects are
-generated). For scale, voice, music and render came to about $0.45 a film in the studio (voice logged, the rest
-estimated). The Claude Code work, priced at API rates, was a median of $5.35 per film.
+Sound effects come from `skills/score-and-sfx`. The effect library isn't included, so a new film's effects are
+generated. For scale: across the first 107 films, voice, music and render came to about $0.45 a film, and the
+Claude Code work, priced at API rates, was a median of $5.35 a film.
 
 ## 5. Build, render, check
 
@@ -99,12 +99,12 @@ It is cached per step, never posts and never spends. The render draws every fram
 
 ## 6. Review it yourself
 
-The studio reviewed every film by eye and revised it. Before you call it done:
+Every example was reviewed by eye and revised. Before you call yours done:
 
 - **Watch it twice,** with sound and muted. Look at `out/contact-sheet.png` and a few stills:
   `node toolkits/pixel-space/tools/short-frames.mjs films/my-channel/<slug> --at 0,3.2`.
-- **Check every number against the ledger,** on screen and spoken. The checks below don't verify facts: in the
-  project's own test, no check caught a wrong number.
+- **Check every number against the ledger,** on screen and spoken. The checks below don't verify facts, and in
+  testing none of them caught a wrong number.
 - **Run the checks:**
 
 ```bash

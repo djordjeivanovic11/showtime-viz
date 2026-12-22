@@ -1,7 +1,7 @@
 # Contributing to Showtime
 
-Thanks for wanting to help. Showtime is a Claude Code plugin (`pixel-studio/`) plus its evaluation and write-up. Contributions to the plugin are most welcome: new drawing assets, renderer fixes, better checks,
-clearer skills, bug reports and example films.
+Thanks for wanting to help. Showtime is the Claude Code plugin in `pixel-studio/`. New drawing assets, renderer
+fixes, better checks, clearer skills, bug reports and example films are all welcome.
 
 ## Get set up
 
@@ -11,11 +11,10 @@ You need Node.js 20 or newer, Python 3.11 or newer and ffmpeg with libx264.
 git clone https://github.com/djordjeivanovic11/showtime-viz.git
 cd showtime-viz/pixel-studio
 npm ci
-npm test        # about 8 s; draws no video, needs no key or network
+npm test        # a few seconds; draws no video, needs no key or network
 ```
 
-To try a change on a real film, make a demo project with the five example films (see the
-[README](README.md#install-from-a-clone-about-5-minutes-no-api-keys)) and render frames from it:
+To try a change on a real film, make a demo project with the five example films and render frames from it:
 
 ```bash
 mkdir ../demo-project && cd ../demo-project && git init
@@ -32,8 +31,6 @@ node toolkits/pixel-space/tools/short-frames.mjs films/why-arcade/rubber-ducks -
 | Drawing assets (creatures, props, rooms) | `pixel-studio/toolkits/pixel-space/kit/`; the method is in `skills/world-builder/` |
 | How Claude works on a film | `pixel-studio/skills/<skill>/SKILL.md` and its `references/` |
 | Automatic checks and guidance | `pixel-studio/hooks/hooks.json` and each skill's `scripts/` |
-| The experiments and their analysis | `eval/` (see `eval/README.md` and `eval/video/README.md`) |
-| The write-up | `blog/index.md`; numbers must trace to a file listed in `REPO.md` |
 
 ## The rules a change must keep
 
@@ -58,23 +55,11 @@ Skills are written for Claude, not as tutorials. Keep each `SKILL.md` short and 
 `references/`, and describe a method rather than a list of banned phrases. If a skill ships a scanner, add a
 test case for the habit it catches. If you change a hook's compass text, run that skill's `*-hook.test.mjs`.
 
-## Changing the evaluation
-
-The experiments' plans were written before their runs; please don't edit the frozen files (`eval/heldout-questions.md`,
-`eval/video/prompts/`, the saved runs in `eval/ablation/runs/` and `eval/video/runs/`). New analysis is welcome as a
-new script that reads the saved data. After changing an analysis script, re-run it and commit the regenerated output:
-
-```bash
-python3 -I scripts/summarize.py
-python3 -I eval/summarize_ablation.py
-python3 -I eval/video/analyze_video.py
-```
-
 ## Pull requests
 
 - One change per pull request, with a short description of what and why.
 - For visual changes: a still before and after.
-- `npm test` passes (the CI runs it, plus the analysis scripts, on every pull request).
+- `npm test` passes (the CI runs it on every pull request).
 - Update the README, `KIT.md` or the skill's docs if your change affects them, and add a line to
   [`CHANGELOG.md`](CHANGELOG.md) under "Unreleased".
 
