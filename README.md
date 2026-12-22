@@ -60,7 +60,7 @@ of the same family; no person has graded yet.** Details, and where Showtime did 
 
 | Folder | What |
 |---|---|
-| [`pixel-studio/`](pixel-studio/) | The product, as a Claude Code plugin: the rendering toolkit (`toolkits/pixel-space/`: runtime, lit pixel-art and SDF 3D kit, renderer, preview, tools), 21 skills (method files) with their scanners and hooks, agents, commands, the channel's brand files, and five finished example films with their source, research and final audio mix |
+| [`pixel-studio/`](pixel-studio/) | The product, as a Claude Code plugin: the rendering toolkit (`toolkits/pixel-space/`: runtime, lit pixel-art and SDF 3D kit, renderer, preview, tools), 22 skills (method files) with their scanners and hooks, agents, commands, the channel's brand files, and five finished example films with their source, research and final audio mix |
 | [`blog/`](blog/) | The write-up ([`blog/index.md`](blog/index.md)) and its figures, each with the CSV it plots |
 | [`poster/`](poster/) | The 36 x 24 in poster as printed ([`poster/poster.pdf`](poster/poster.pdf)), its build script and the pictures it is built from |
 | [`eval/`](eval/) | The picture test ([`eval/video/`](eval/video/): plan, runner, 18 run logs, blind sheets, ratings) and the script test: frozen questions, the runner, all 90 run logs ([guide](eval/ablation/README.md)), grading and analysis ([guide](eval/README.md)) |

@@ -19,6 +19,8 @@ The lines are written by `narration` (the `say` field per beat in `short.js`), d
 line times into `audio/timing.json` (a beat lasts at least its line plus a breath), `audio/narration.wav`
 for `score-and-sfx/scripts/short-mix.mjs`, which ducks the music under the voice.
 
+0. The lines have had the `humanizer` pass (the last step of `narration`). The text voiced here is also
+   the subtitle text in `out/captions.srt`, so a line changed after generation costs a new take.
 1. Free dry run: print every line, word count, characters and the credit estimate (budget at the
    ceiling of 1.0 credit a character; real spend runs 0.2-0.85, check the account history).
 2. Show the estimate. For a batch, one estimate for the whole batch, once.

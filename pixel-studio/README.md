@@ -42,7 +42,7 @@ pixel-studio/
 | Folder | What |
 |---|---|
 | `toolkits/pixel-space/` | The engine: runtime (framebuffer, beat-sheet planner, scene graph), `kit/` (lit.js light, sdf.js 3D, 288 2D assets and 75 3D models), `render/`, `preview/`, `tools/` (`short.mjs` the one command per film, `keyframes.mjs`, `short-frames.mjs`, `verify-mp4.mjs`, `show.mjs`, ...) and its docs (`SHORTS.md`, `README.md`) |
-| `skills/` | The craft skills: `pixel-film`, `channel-showrunner`, `attention`, `teaching`, `human-voice`, `narration`, `editorial-director`, `continuity`, `creativity`, `character`, `field-study`, `world-builder`, `audiovisual-director`, `voiceover`, `voice-performance`, `score-and-sfx`, `thumbnail`, `virality` (+ instagram, tiktok, youtube), `platform-policy`, `carousel`, plus `pixel-deck` |
+| `skills/` | The craft skills: `pixel-film`, `channel-showrunner`, `attention`, `teaching`, `human-voice`, `narration`, `humanizer`, `editorial-director`, `continuity`, `creativity`, `character`, `field-study`, `world-builder`, `audiovisual-director`, `voiceover`, `voice-performance`, `score-and-sfx`, `thumbnail`, `virality` (+ instagram, tiktok, youtube), `platform-policy`, `carousel`, plus `pixel-deck` |
 | `agents/` | `showrunner` |
 | `commands/` | `/why-film`, `/why-batch`, `/why-review`, `/deck` |
 | `channels/why-arcade/` | The channel the skills and films read: identity, format, pillars, continuity, knowledge, learnings, narrator (`annika.md`), `channel.yaml`, `short-brand.mjs`, `brand/` (the "?" mark, fonts Jost / Instrument Sans / Geist Mono, the "Whaaaat?" sound logo). `channels/_persona/` holds the narrator's voice settings |

@@ -12,7 +12,7 @@ Reviewers and what each loads and applies:
 2. Editorial: `editorial-director`; the one causal story, two turns, share line, the number lands by about 80%.
 3. Audiovisual: `audiovisual-director`; plate against picture, each narrator line against its plate (the redundancy rule), ducking, the square's moments, music hits, loop point; sound on and off.
 4. Teaching: `teaching` (explanation review): can a viewer who saw only the film say the why and the number?
-5. Human voice (ear reviewer): `human-voice` (`references/ear-review.md`); `python3 skills/human-voice/scripts/tells.py <film>/short.js` and `captions.md`, plus the narrator's lines read alone and heard (speech rhythm; no line reads a plate).
+5. Human voice (ear reviewer): `human-voice` (`references/ear-review.md`); `python3 skills/human-voice/scripts/tells.py <film>/short.js` and `captions.md`, plus the narrator's lines read alone and heard (speech rhythm; no line reads a plate); then `humanizer` in review-only mode on the `say` lines and `out/captions.srt`: which line would a viewer not get on one hearing, or in one read of its subtitle?
 6. Continuity: `continuity`; hallmarks fixed, world/hero/hue/hook/meter/camera varied against `channels/why-arcade/continuity.md`.
 7. Platform policy and originality: `platform-policy` (`python3 -I skills/platform-policy/scripts/policy_check.py <film>`, `references/originality-review.md`) and `field-study` (`overlap.py`, resemblance review); and the house quality bar panel in `skills/pixel-film/references/review-panel.md`.
 

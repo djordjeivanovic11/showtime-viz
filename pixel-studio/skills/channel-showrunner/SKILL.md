@@ -60,7 +60,7 @@ For a batch of N films:
    research (`research/ledger.md`, every number to a primary source, `field-study` topic scan) ->
    beat sheet (`short.js` plates, the live number, the sendable line, the turn and second turn, the
    loop; `editorial-director` locks the chain; `narration` + `human-voice` the plates and the narrator's
-   `say` lines; timing from `toolkits/pixel-space/tools/beatsheet.mjs`) -> **voice** (`voiceover`,
+   `say` lines, then the `humanizer` pass on the drafted `say` lines, which are also the subtitles; timing from `toolkits/pixel-space/tools/beatsheet.mjs`) -> **voice** (`voiceover`,
    `voice-performance`: free dry run and credit estimate for the film's lines; the owner's yes before
    any generation, never spent without it; per-line cache in `audio/chunks/`; listen to every line;
    in a batch, collect every film's estimate into one message for the owner once, after all beat

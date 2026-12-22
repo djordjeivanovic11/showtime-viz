@@ -23,6 +23,8 @@ it). `init` wrote this file; edit it for your project.
 6. **Show, then verify.** After every visual change render frames (`tools/short-frames.mjs`,
    `tools/keyframes.mjs`) and look at the PNGs. A film is judged on its real render, with and without sound.
 7. **Human words.** Plates, spoken lines, titles and captions follow `skills/human-voice`; run `tells.py` on them.
+   The drafted spoken lines and captions then get the `skills/humanizer` edit pass before any voice is generated,
+   so each line makes sense heard once (the ElevenLabs voice) or read once (the subtitles).
 8. **Sound from frame one,** -14 LUFS, true peak under -1 dBTP. Nothing ships silent.
 
 ## Working on films: the skills, every time
@@ -35,10 +37,10 @@ Load the skills with the Skill tool before each stage, and tell any subagent whi
 | Research and ledger | `field-study`, `teaching`; the number needs a primary source |
 | Beat sheet and on-screen words (`short.js`) | `pixel-film`, `creativity`, `character`, `attention`, `teaching`, `human-voice`, `narration`, `editorial-director` |
 | World and scenes | `pixel-film`, `world-builder`, `audiovisual-director`, `attention` |
-| Narrator's lines and voice (dry run, estimate, yes, generate) | `narration`, `character`, `human-voice`, `voice-performance`, `voiceover` |
+| Narrator's lines and voice (dry run, estimate, yes, generate) | `narration`, `character`, `human-voice`, then `humanizer` on the drafted `say` lines (they are also the subtitles), then `voice-performance`, `voiceover` |
 | Sound (music, effects, mix with ducking) | `score-and-sfx` |
 | Render and checks | `pixel-film`, `audiovisual-director` |
-| Cover, caption, title | `thumbnail`, `virality` and its platform skills, `human-voice` |
+| Cover, caption, title | `thumbnail`, `virality` and its platform skills, `human-voice`, then `humanizer` on the draft |
 | A whole film end to end | `/why-film <topic>` (it loads the skills stage by stage) |
 
 ## Guardrails

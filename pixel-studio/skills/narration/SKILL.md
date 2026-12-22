@@ -95,6 +95,12 @@ python3 skills/attention/scripts/short_map.py films/why-arcade/<slug>      # cha
 ```
 
 `lint_script.py` reads narrated `script.md` only; it has no short-form mode, use the four commands above.
+
+When those are clean, load `humanizer` and give the `say` lines and `captions.md` its edit pass (its
+section "In pixel-studio"). The `say` text is both what Annika says and the subtitles a muted viewer reads,
+so each line has to make sense heard once or read once. The pass comes after the draft, never during it,
+and before the voice dry run.
+
 Then a fresh reviewer reads only the plates and captions (sound off) and says what the film claims and
 why, and a second reads the lines alone for speech rhythm (teaching, ear-review). Voice credits are
 never spent here: that is the `voiceover` step, with the estimate and the owner's yes.

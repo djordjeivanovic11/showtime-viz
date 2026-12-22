@@ -40,6 +40,7 @@ Spoken lines use speech rhythm (contractions, one thought, uneven short sentence
 - Run `python3 skills/human-voice/scripts/tells.py films/why-arcade/<slug>/short.js --channel`. Fix each ERROR by rewriting its beat from the fact, at most three tries per beat, then ask for a fresh draft.
 - Read the plates aloud top to bottom: mark every line you would not say to a friend.
 - Narrator lines (`say`, 60-90 words): say each aloud; run `tells.py` on them (one per line in a text file; the scanner reads `.js` plates only today); no line repeats a plate, opens like another line in this film or the last film, announces a surprise, or lists.
+- When the lines are drafted and the scan is clean, load the `humanizer` skill and give the `say` lines and the captions its edit pass before the voice dry run: the same text is spoken by the narrator and read as the subtitles, so each line must make sense heard once or read once.
 
 ## stage: shots
 

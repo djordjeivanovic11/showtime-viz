@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Plugin: a `humanizer` skill (upstream blader/humanizer 5.0.2, MIT) as the edit pass on a film's narrator lines and
+  captions, after the draft and before the voice dry run. The narrator's `say` lines are both the ElevenLabs voice
+  and the subtitles, so the pass checks that each line makes sense heard once or read once. `narration`, `voiceover`,
+  `channel-showrunner`, the `human-voice` checklist, `/why-film`, `/why-review` and the project `CLAUDE.md` template
+  now call it.
 - Repository: contributing guide, security policy, code of conduct, issue and pull-request templates, CI that runs
   the plugin tests and re-runs the analysis, a marketplace at the repository root so the plugin installs straight
   from GitHub, a plugin icon, and a citation file.
