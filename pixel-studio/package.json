@@ -1,6 +1,6 @@
 {
   "name": "pixel-studio",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "A Claude Code plugin that makes lit pixel-art 60-second films (MP4), PPTX/PDF shows and decks, drawn in code.",

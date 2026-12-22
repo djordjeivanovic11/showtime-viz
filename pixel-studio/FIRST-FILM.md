@@ -15,19 +15,22 @@ repository README shows how): it shows what "done" looks like.
 ## 1. Set up the project
 
 ```bash
-mkdir my-films && cd my-films && git init
-node /path/to/pixel-studio/scripts/init.mjs --channel my-channel
+mkdir my-films && cd my-films && git init && claude
 ```
 
-`init` links the toolkit and skills, copies the channel files to `channels/my-channel/`, the narrator settings
-to `channels/_persona/`, and the house rules to `CLAUDE.md`. Then, in Claude Code inside `my-films/`:
+In Claude Code inside `my-films/`:
 
 ```
 /plugin marketplace add djordjeivanovic11/showtime-viz
 /plugin install pixel-studio@showtime
 ```
+/pixel-studio:setup --channel my-channel
+/clear
 
-(From a local copy instead: `/plugin marketplace add /path/to/pixel-studio`, then `/plugin install pixel-studio@pixel-studio`.)
+The install is once per machine; `setup` is once per project folder. It links the toolkit and skills, copies
+the channel files to `channels/my-channel/`, the narrator settings to `channels/_persona/` and the house rules
+to `CLAUDE.md`, installs the toolkit's dependencies and checks for Node, Python and ffmpeg. `/clear` loads the
+house rules. Without Claude Code, from a clone: `node /path/to/pixel-studio/scripts/init.mjs --channel my-channel`.
 
 ## 2. Make it yours (once)
 

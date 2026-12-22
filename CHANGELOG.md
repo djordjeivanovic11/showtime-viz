@@ -16,6 +16,12 @@
 
 ## 0.2.0 (2026-12-06)
 
+- Install in two lines plus one: `/plugin marketplace add djordjeivanovic11/showtime-viz`,
+  `/plugin install pixel-studio@showtime`, then `/pixel-studio:setup [--examples] [--channel <id>]` in a film folder.
+  It runs `init.mjs` from wherever the plugin is installed, re-points the links after an update and checks for
+  Node, Python and ffmpeg. The hooks now run only in a folder set up that way, so other projects' sessions no longer
+  carry the studio's rules (about 4,500 tokens at each session and subagent start) or its 10 scanners on every
+  edit; `PIXEL_STUDIO_HOOKS=on|off` overrides. Plugin version 0.3.0.
 - The `pixel-studio` plugin: the pixel-space toolkit (framebuffer runtime, beat-sheet planner, lit pixel art and
   distance-function 3D kit with 288 2D assets and 75 3D models, worker-thread renderer with frame cache, browser
   preview, checks), 21 skills with their hooks and scanners, the showrunner agent, the `/why-film`, `/why-batch`,

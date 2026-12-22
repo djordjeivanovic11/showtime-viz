@@ -15,7 +15,7 @@ npm test        # about 8 s; draws no video, needs no key or network
 ```
 
 To try a change on a real film, make a demo project with the five example films (see the
-[README](README.md#install-about-5-minutes-no-api-keys)) and render frames from it:
+[README](README.md#install-from-a-clone-about-5-minutes-no-api-keys)) and render frames from it:
 
 ```bash
 mkdir ../demo-project && cd ../demo-project && git init

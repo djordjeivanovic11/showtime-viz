@@ -23,8 +23,8 @@ pixel-studio/
   FIRST-FILM.md  KIT.md  README.md   start here; the kit's catalogue; this file
   .claude-plugin/        plugin manifest
   agents/                showrunner (runs a batch of films)
-  commands/              /why-film  /why-batch  /why-review  /deck
-  hooks/hooks.json       each skill's short compass at session start, its scanner after every edit
+  commands/              /setup  /why-film  /why-batch  /why-review  /deck
+  hooks/                 each skill's short compass at session start, its scanner after every edit (film projects only)
   skills/                the methods (pixel-film is the main one), with their scanners and tests
   toolkits/pixel-space/  the engine: runtime/, kit/ (lit.js, sdf.js, 288 2D assets, 75 3D models), render/, preview/, tools/
   channels/why-arcade/   the example channel: identity, format, pillars, narrator, brand/ (mark, fonts, sound logo)
@@ -78,14 +78,7 @@ copies, covers and the rendered MP4s. A new film needs its own voice and music (
 
 ## Install
 
-From a local folder (this one, or a clone of it):
-
-```
-/plugin marketplace add /path/to/pixel-studio
-/plugin install pixel-studio@pixel-studio
-```
-
-Straight from GitHub (this folder is `pixel-studio/` inside
+In any Claude Code session (this folder is `pixel-studio/` inside
 [github.com/djordjeivanovic11/showtime-viz](https://github.com/djordjeivanovic11/showtime-viz), whose root holds
 the marketplace):
 
@@ -94,15 +87,31 @@ the marketplace):
 /plugin install pixel-studio@showtime
 ```
 
-Or try it without installing: `claude --plugin-dir /path/to/pixel-studio`.
+Then, in the folder where you want to make films, `/pixel-studio:setup` (add `--examples` for the five
+example films, `--channel <id>` for your own channel), then `/clear`. That's all.
+
+The skills, the agent and the commands are available in every session (`/pixel-studio:humanizer`,
+`/pixel-studio:why-film`, ...). The hooks, which load each skill's house rules at session start and scan the
+words after every edit, run only in a folder that `setup` has prepared (it has `toolkits/pixel-space`), so
+other projects' sessions don't carry them. `PIXEL_STUDIO_HOOKS=on` runs them everywhere, `=off` nowhere.
+
+To update: `/plugin marketplace update showtime`, `/plugin update pixel-studio@showtime`, then
+`/pixel-studio:setup` again in each film folder (the update moves the plugin, and `setup` re-points the links).
+
+Working on the plugin itself: `claude --plugin-dir /path/to/pixel-studio` loads it from disk without
+installing. Installing from a local folder (`/plugin marketplace add /path/to/pixel-studio`, then
+`/plugin install pixel-studio@pixel-studio`) copies the whole folder, untracked renders and `node_modules`
+included.
 
 System needs: **Node 20+**, **ffmpeg and ffprobe** on PATH, Python 3 for the text scanners
 (`tells.py`, `policy_check.py`). `npm ci` installs `playwright` too; run `npx playwright install chromium` only for the browser leg of the
 determinism check.
 
-## Set up a project: `init`
+## Set up a project: `/pixel-studio:setup` (or `init`)
 
-In the repository where you want to make films:
+In Claude Code, in the repository where you want to make films, run `/pixel-studio:setup [--channel <id>] [--examples]`.
+It runs `scripts/init.mjs` from wherever the plugin is installed and checks for Node, Python and ffmpeg. From a
+clone, without Claude Code:
 
 ```
 node /path/to/pixel-studio/scripts/init.mjs [--channel <id>] [--examples]

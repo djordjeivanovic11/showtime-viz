@@ -69,9 +69,36 @@ of the same family; no person has graded yet.** Details, and where Showtime did 
 | [`notes/`](notes/) | Architecture, costs, related work and references ([guide](notes/README.md)) |
 | [`PROJECT.md`](PROJECT.md), [`REPO.md`](REPO.md) | Index of the project files; how to reproduce each number, with the machine and versions, and what cannot be re-run |
 
-## Install (about 5 minutes, no API keys)
+## Install the plugin in Claude Code (one minute)
 
-You need Node.js 20 or newer, Python 3, and ffmpeg with libx264 (`brew install ffmpeg` on macOS). The versions
+In any Claude Code session:
+
+```
+/plugin marketplace add djordjeivanovic11/showtime-viz
+/plugin install pixel-studio@showtime
+```
+
+Then, in the folder where you want to make films:
+
+```
+/pixel-studio:setup --examples
+/clear
+```
+
+`setup` links the toolkit and skills into the folder, copies the channel files and the house rules
+(`CLAUDE.md`), installs the toolkit's dependencies, copies the five example films and checks for Node, Python
+and ffmpeg. Leave out `--examples` for an empty project, and add `--channel <id>` to name your own channel.
+`/clear` loads the house rules, which load only in a folder set up this way, so other projects' sessions don't
+carry them. The skills, `humanizer` included, are available in every session as `/pixel-studio:<skill>`.
+Make a film with `/pixel-studio:why-film <a "why" question>`.
+
+To update: `/plugin marketplace update showtime`, then `/plugin update pixel-studio@showtime`, then run
+`/pixel-studio:setup` again in each film folder (an update moves the plugin to a new folder, and `setup`
+re-points the links without touching your files).
+
+## Install from a clone (about 5 minutes, no API keys)
+
+To run the tests and render the examples without Claude Code. You need Node.js 20 or newer, Python 3, and ffmpeg with libx264 (`brew install ffmpeg` on macOS). The versions
 I used are in [`REPO.md` §2](REPO.md).
 
 ```bash
@@ -87,7 +114,7 @@ node ../pixel-studio/scripts/init.mjs --examples
 
 `init` links the toolkit and skills into the project, copies the channel files and the house rules
 (`CLAUDE.md`), copies the five films into `films/why-arcade/` and decodes each film's audio mix. Run every
-command below from `demo-project/`.
+command below from `demo-project/` (or from a folder set up with `/pixel-studio:setup --examples`).
 
 ## Watch an example film on your own machine
 
@@ -145,10 +172,9 @@ The ready-made objects (a picture of every 2D asset, a list of the 3D models, th
 
 Step by step, with every command: [`pixel-studio/FIRST-FILM.md`](pixel-studio/FIRST-FILM.md). In short, a new film needs more than the examples:
 
-- **Claude Code**, with the `pixel-studio` plugin installed, started in your project folder. Install it straight
-  from GitHub with `/plugin marketplace add djordjeivanovic11/showtime-viz`, then
-  `/plugin install pixel-studio@showtime` (or, from a local clone, `/plugin marketplace add ./showtime-viz`). Then
-  `/why-film <a "why" question>` runs one film through research, beat sheet, scenes, sound and render, loading
+- **Claude Code**, with the `pixel-studio` plugin installed and `/pixel-studio:setup` run in your project folder
+  ([Install the plugin in Claude Code](#install-the-plugin-in-claude-code-one-minute)). Then
+  `/pixel-studio:why-film <a "why" question>` runs one film through research, beat sheet, scenes, sound and render, loading
   the right skills at each stage, and stops for your review. The house rules it follows are in the project's
   `CLAUDE.md`.
 - **An ElevenLabs API key** in `.env` (`ELEVENLABS_API_KEY=...`) for the narrator, the music and any sound
