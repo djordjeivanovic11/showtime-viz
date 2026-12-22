@@ -1,6 +1,8 @@
 # Project memory: films made with pixel-studio
 
-This project makes short films with the pixel-studio plugin: about 60 seconds, vertical (1080x1920, 60 fps),
+This project makes films with the pixel-studio plugin: vertical (1080x1920) for Shorts, Reels and TikTok or landscape
+(1920x1080, `format: "landscape"` in short.js) for YouTube, at 60 fps and any length (the beats set it; about 60 s is
+the example channel's habit, not a limit),
 lit and 3D pixel art drawn in code, each answering one "why" about the world with one exact, sourced number,
 told with music, sound effects, a few on-screen words and a narrator. A film lives in `films/<channel>/<slug>/`;
 the channel's identity, format and brand live in `channels/<channel>/` (a copy of Why Arcade until you rewrite
@@ -69,7 +71,9 @@ python3 -I skills/character/scripts/character_check.py <film>/short.js
 
 ## Conventions
 
-- Canvas 360x640 x3 -> 1080x1920 at 60 fps. Sprites step at 8-12 fps; camera, light and particles move every frame.
+- Canvas 360x640 x3 -> 1080x1920 (vertical, the default) or 640x360 x3 -> 1920x1080 (`format: "landscape"`), at
+  60 fps. Lay scenes out with `g.width` / `g.height` so they hold in either. Sprites step at 8-12 fps; camera, light
+  and particles move every frame.
 - One dominant hue per film; warm ink shadows, paper highlights. Scene transitions are an 8x8 ordered dither.
 - Colours are palette keys with roles; hex only when defining a palette.
 - Improve the kit (`toolkits/pixel-space/kit/`, `skills/world-builder`) rather than drawing one-offs: kit assets

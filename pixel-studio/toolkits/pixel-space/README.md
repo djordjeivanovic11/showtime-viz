@@ -1,7 +1,8 @@
 # Pixel Space
 
 The pixel-art toolkit behind the plugin: a deterministic runtime, a parametric world kit and a renderer that
-draws every frame in code on a 360x640 logical canvas, upscales it exactly x3 to 1080x1920 at 60 fps, and
+draws every frame in code on a 360x640 logical canvas upscaled exactly x3 to 1080x1920 (vertical) or a 640x360 one
+upscaled x3 to 1920x1080 (landscape, `format: "landscape"`), at 60 fps and any length, and
 composites the brand overlay as crisp vector type at output resolution. The one-command pipeline for a film is
 described in [SHORTS.md](SHORTS.md); the conventions are in the project's `CLAUDE.md`
 (the template is `../../templates/CLAUDE.md`) and the kit is in [../../KIT.md](../../KIT.md).

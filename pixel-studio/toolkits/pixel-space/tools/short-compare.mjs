@@ -13,14 +13,15 @@ const A = args();
 const { film, dir } = await loadFilm(A._[0]);
 const comp = await makeCompositor(film);
 const ours = String(A.ours).split(",").map(Number), theirs = String(A.theirs).split(",");
-const W = 360, H = 640, cols = Number(A.cols || 10);
+// cells at the logical size (360x640 for a vertical film, 640x360 for a landscape one)
+const W = film.W, H = film.H, cols = Number(A.cols || 10);
 const c = createCanvas(W * ours.length, H * 2 + 40), x = c.getContext("2d");
 x.fillStyle = "#222"; x.fillRect(0, 0, c.width, c.height); x.font = "18px sans-serif"; x.fillStyle = "#fff";
 ours.forEach((t, i) => { const f = comp.canvas(Math.round(t * film.fps)); x.imageSmoothingEnabled = true; x.drawImage(f, i * W, 0, W, H); x.fillText(`ours ${t}s`, i * W + 6, H + 16); });
 for (let i = 0; i < theirs.length; i++) {
   const [file, col, row] = theirs[i].split(":");
   const im = await loadImage(file);
-  const cw = im.width / cols, ch = cw * (16 / 9);
+  const cw = im.width / cols, ch = cw * (H / W);
   x.imageSmoothingEnabled = true;
   x.drawImage(im, Number(col) * cw, Number(row) * ch, cw, ch, i * W, H + 40, W, H);
 }

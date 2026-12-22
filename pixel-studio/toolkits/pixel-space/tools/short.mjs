@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // One command for a Why Arcade short: beat sheet -> timing -> music + effects + mix -> render (60 fps) ->
 // verify -> covers (one per platform) -> captions (.srt) -> publish.md drafts -> keyframe contact sheet.
+// The film's `format` (short.js) picks the frame: "vertical" (default, 1080x1920: Shorts, Reels, TikTok) or "landscape"
+// (1920x1080: YouTube). Its length is the beat sheet's; checks that depend on length scale with it.
 //
 //   node toolkits/pixel-space/tools/short.mjs films/<channel>/<slug> [--skip sound,render,covers,captions,publish,sheet] [--only render]
 //                                              [--force] [--jobs N] [--encoder x264|x264-fast|vt] [--clean]
@@ -23,7 +25,7 @@ import { pathToFileURL, fileURLToPath } from "node:url";
 import { loadFilm, args } from "../render/load.mjs";
 import { makeCompositor } from "../render/composite.mjs";
 import { planOf, HALLMARK } from "../runtime/shortplan.js";
-import { layoutWords, SAFE, LAYOUT } from "../kit/shortbrand.js";
+import { layoutWords, formatOf } from "../kit/shortbrand.js";
 import { shortMix } from "../../../skills/score-and-sfx/scripts/short-mix.mjs";
 import { makeCovers } from "./short-covers.mjs";
 import { moduleClosure, hashFiles } from "../render/hashing.mjs";
@@ -72,6 +74,8 @@ if (hasSay && want("voice")) {
 const importShort = async () => (await import(pathToFileURL(shortFile).href + `?v=${fs.statSync(shortFile).mtimeMs}`)).default;
 const short = await importShort();
 const plan = planOf(short);
+const FMT = formatOf(short);
+const SAFE = FMT.safe, LAYOUT = FMT.layout, OUT = FMT.out;
 const shortSha = fileHash(shortFile);
 const codeSha = () => {
   const closure = moduleClosure([path.join(dir, "film.js")]);
@@ -120,7 +124,7 @@ async function verify() {
   const v = probe.streams.find((s) => s.codec_type === "video"), a = probe.streams.find((s) => s.codec_type === "audio");
   const fps = eval(v.r_frame_rate);
   lines.push(`- file: ${v.width}x${v.height}, ${fps} fps, ${v.nb_frames ?? "?"} frames, ${Number(probe.format.duration).toFixed(2)} s, audio ${a ? a.codec_name + " " + a.sample_rate + " Hz" : "MISSING"}`);
-  if (v.width !== 1080 || v.height !== 1920) problems.push("size is not 1080x1920");
+  if (v.width !== OUT.w || v.height !== OUT.h) problems.push(`size is not ${OUT.w}x${OUT.h} (a ${FMT.id} film)`);
   if (Math.round(fps) !== 60) problems.push("not 60 fps");
   if (!a) problems.push("no audio track");
   if (Math.abs(Number(probe.format.duration) - plan.duration) > 0.1) problems.push(`duration ${probe.format.duration} s differs from the beat sheet's ${plan.duration} s`);
@@ -134,7 +138,7 @@ async function verify() {
     for (const r of runs) problems.push(`near-empty picture at ${r.from.toFixed(2)}${r.to > r.from ? `-${r.to.toFixed(2)}` : ""} s: ${r.why}`);
   }
   // loop seam: first frame vs last frame (decoded from the mp4)
-  const raw = (t) => spawnSync("ffmpeg", ["-v", "error", "-ss", String(t), "-i", mp4, "-frames:v", "1", "-vf", "scale=270:480", "-f", "rawvideo", "-pix_fmt", "gray", "-"], { maxBuffer: 1 << 26 }).stdout;
+  const raw = (t) => spawnSync("ffmpeg", ["-v", "error", "-ss", String(t), "-i", mp4, "-frames:v", "1", "-vf", `scale=${OUT.w / 4}:${OUT.h / 4}`, "-f", "rawvideo", "-pix_fmt", "gray", "-"], { maxBuffer: 1 << 26 }).stdout;
   const f0 = raw(0), fN = raw(Math.max(0, plan.duration - 1.5 / 60));
   let sum = 0; for (let i = 0; i < Math.min(f0.length, fN.length); i++) sum += Math.abs(f0[i] - fN[i]);
   const seam = sum / Math.min(f0.length, fN.length);
@@ -148,16 +152,16 @@ async function verify() {
   let worst = 0;
   for (const b of plan.beats) {
     if (!b.plate?.length) continue;
-    const ls = layoutWords(cx, b.plate, film.overlay.brand);
+    const ls = layoutWords(cx, b.plate, film.overlay.brand, LAYOUT.words);
     const w = Math.max(...ls.map((l) => l.w)), left = LAYOUT.margin, right = left + w;
     const topY = LAYOUT.words.bottom - (ls.length - 1) * LAYOUT.words.line - LAYOUT.words.size;
-    const bottomY = LAYOUT.words.bottom + (b.src ? 70 : 12);
+    const bottomY = LAYOUT.words.bottom + (b.src ? LAYOUT.words.srcGap + 6 : 12);
     worst = Math.max(worst, right);
     if (right > SAFE.rightButtonsFrom) problems.push(`${b.id}: words reach x=${Math.round(right)} (platform buttons start at ${SAFE.rightButtonsFrom})`);
     if (bottomY > SAFE.bottom + 20 || topY < SAFE.top) problems.push(`${b.id}: words outside the vertical safe zone (${Math.round(topY)}-${Math.round(bottomY)})`);
     if (ls.length > 3) problems.push(`${b.id}: ${ls.length} display lines`);
   }
-  lines.push(`- safe zones: widest word line ends at x=${Math.round(worst)} px (limit ${SAFE.rightButtonsFrom}); words sit between y=${SAFE.top} and ${SAFE.bottom}; mark top-left at y>=${LAYOUT.mark.cy - LAYOUT.mark.h / 2 | 0}; meter right margin ${1080 - LAYOUT.meter.right} px`);
+  lines.push(`- safe zones: widest word line ends at x=${Math.round(worst)} px (limit ${SAFE.rightButtonsFrom}); words sit between y=${SAFE.top} and ${SAFE.bottom}; mark top-left at y>=${LAYOUT.mark.cy - LAYOUT.mark.h / 2 | 0}; meter right margin ${OUT.w - LAYOUT.meter.right} px`);
   // rhythm and hallmarks
   const gaps = plan.beats.filter((b) => b.plate?.length).map((b) => b.dur);
   const slow = plan.beats.filter((b) => b.dur > 4.3 && b.plate?.length).map((b) => `${b.id} ${b.dur.toFixed(1)} s`);
@@ -171,16 +175,20 @@ async function verify() {
     if (plan.voice.some((v) => v.estimated)) notes.push("some voice lines are timed from an estimate, not a measured take: run the voice step");
     const rests = [["the number landing", plan.events.payoff != null ? [plan.events.payoff - 0.1, plan.events.payoff + 0.5] : null], ["the hop and its Whaaaat?", plan.events.hop != null ? [plan.events.hop - 0.05, plan.events.hop + 1.3] : null], ["the close's Whaaaat?", [plan.events.closeWhaaa - 0.05, plan.events.closeWhaaa + 1.3]], ["the close", [plan.events.closeStart - 0.01, plan.duration]]];
     for (const v of plan.voice) for (const [what, r] of rests) if (r && v.start < r[1] && v.end > r[0]) problems.push(`voice line ${v.id} ("${v.text.slice(0, 30)}...", ${v.start.toFixed(1)}-${v.end.toFixed(1)} s) talks over ${what}`);
-    // full narration, the voice tells the whole minute (about 120-155 words at Annika's ~2.6 words a second, resting only at the number, the hop and the close)
-    if (vw < 110) notes.push(`${vw} spoken words: under the full-narration budget (about 120-155); parts of the film are not told`);
-    if (vw > 165) notes.push(`${vw} spoken words: over the full-narration budget (about 120-155); the voice will crowd the picture`);
+    // full narration: the voice tells the whole film, about 2.0-2.6 words a second of film (120-155 words in a minute), resting
+    // only at the number, the hop and the close; the budget scales with the film's length
+    const budget = [Math.round(2.0 * plan.duration), Math.round(2.6 * plan.duration)];
+    if (vw < 0.92 * budget[0]) notes.push(`${vw} spoken words: under the full-narration budget for ${plan.duration.toFixed(0)} s (about ${budget[0]}-${budget[1]}); parts of the film are not told`);
+    if (vw > 1.06 * budget[1]) notes.push(`${vw} spoken words: over the full-narration budget for ${plan.duration.toFixed(0)} s (about ${budget[0]}-${budget[1]}); the voice will crowd the picture`);
     if (spoken / plan.duration < 0.7) notes.push(`speech covers ${(100 * spoken / plan.duration).toFixed(0)}% of the film: the house format wants the voice through nearly all of it (about 80%+, rests at the number, the hop and the close)`);
   }
   const q = plan.beats.find((b) => /\?/.test((b.plate || []).join(" ")));
   lines.push(`- question on screen at ${q ? q.start.toFixed(1) : "never"} s ${q && q.start <= 3 ? "(by 3 s: ok)" : "(NOT by 3 s)"}`);
   if (!q || q.start > 3.01) problems.push("question not open by 3 s");
   lines.push(`- hallmarks: pop-in ${HALLMARK.popAt} s, payoff lands ${plan.events.payoff?.toFixed(1) ?? "none"} s (hop ${plan.events.hop?.toFixed(1) ?? "-"} s), close from ${plan.events.closeStart.toFixed(1)} s`);
-  if (plan.events.payoff != null && (plan.events.payoff < 20 || plan.events.payoff > 36)) notes.push(`payoff at ${plan.events.payoff.toFixed(1)} s is outside the 20-36 s window`);
+  // the number lands a third to three fifths of the way in (20-36 s in a minute), whatever the length
+  const payWin = [plan.duration / 3, plan.duration * 0.6];
+  if (plan.events.payoff != null && (plan.events.payoff < payWin[0] || plan.events.payoff > payWin[1])) notes.push(`payoff at ${plan.events.payoff.toFixed(1)} s is outside the ${payWin[0].toFixed(0)}-${payWin[1].toFixed(0)} s window (a third to three fifths of the film)`);
   lines.push("", problems.length ? "## Problems\n\n" + problems.map((p) => `- ${p}`).join("\n") : "No problems.", notes.length ? "\n## Notes\n\n" + notes.map((p) => `- ${p}`).join("\n") : "", "");
   fs.writeFileSync(path.join(out, "verify.md"), lines.join("\n"));
   console.log(lines.join("\n"));
@@ -189,7 +197,7 @@ async function verify() {
 if (want("verify") && fs.existsSync(mp4)) { const t = performance.now(); await verify(); times.verify = (performance.now() - t) / 1000; } else console.log("- verify: skipped");
 
 // 5. covers
-await step("covers", [shortSha, codeSha(), fileHash(path.join(ROOT, "toolkits/pixel-space/tools/short-covers.mjs"))], [path.join(out, "covers", "tiktok.png")], async () => {
+await step("covers", [shortSha, codeSha(), fileHash(path.join(ROOT, "toolkits/pixel-space/tools/short-covers.mjs"))], [path.join(out, "covers", FMT.id === "landscape" ? "youtube.png" : "tiktok.png")], async () => {
   await makeCovers(dir, { at: short.cover?.at });
 });
 
@@ -227,13 +235,23 @@ await step("publish", [shortSha], [path.join(dir, "publish.md")], async () => {
   const chk = (label, text) => { if (bad.test(text)) problems.push(`${label}: mentions AI`); if (/(link in bio|follow for|comment below|tag a friend|like and subscribe)/i.test(text)) problems.push(`${label}: engagement bait`); };
   const tags = (arr) => arr.map((t) => "#" + t.replace(/^#/, "")).join(" ");
   const md = ["# Publish drafts: " + short.title, "", `Source: ${P.source}`, `Never post from here: the owner approves the batch. No AI mention anywhere (CLAUDE.md). Labels per platform are decided in the batch review (Instagram: "AI info" for code-composed music is an owner decision).`, ""];
-  if (P.youtube.title.length >= 40) problems.push(`youtube title is ${P.youtube.title.length} characters (limit under 40)`);
-  if (P.instagram.hashtags.length > 5) problems.push("instagram: more than 5 hashtags");
-  if (P.tiktok.hashtags.length < 3 || P.tiktok.hashtags.length > 5) problems.push("tiktok: 3-5 hashtags");
-  md.push("## Instagram Reels", "", "Cover: `out/covers/instagram.png`", "", P.instagram.caption, "", tags(P.instagram.hashtags), "");
-  md.push("## TikTok", "", "Cover frame: `out/covers/tiktok.png`", "", P.tiktok.caption, "", tags(P.tiktok.hashtags), "");
-  md.push("## YouTube Shorts", "", "Cover: `out/covers/youtube.png`", "", `Title (${P.youtube.title.length} characters): ${P.youtube.title}`, "", P.youtube.description, "", tags(P.youtube.hashtags || []), "");
-  for (const [k, v] of Object.entries({ ig: P.instagram.caption, tt: P.tiktok.caption, ytTitle: P.youtube.title, ytDesc: P.youtube.description })) chk(k, v);
+  if (!P.youtube) throw new Error("short.publish has no `youtube` draft (title, description)");
+  if (FMT.id === "landscape") {
+    // a landscape film goes to YouTube only: an ordinary video, so the 100-character title limit, not the Shorts habit of under 40
+    if (P.youtube.title.length > 100) problems.push(`youtube title is ${P.youtube.title.length} characters (YouTube's limit is 100)`);
+    if (/[<>]/.test(P.youtube.title + P.youtube.description)) problems.push("youtube title or description contains < or > (YouTube refuses them)");
+    md.push("## YouTube", "", "Thumbnail: `out/covers/youtube.png` (1920x1080; `youtube-1280.png` is the 1280x720 upload size)", "", `Title (${P.youtube.title.length} characters): ${P.youtube.title}`, "", P.youtube.description, "", tags(P.youtube.hashtags || []), "");
+    for (const [k, v] of Object.entries({ ytTitle: P.youtube.title, ytDesc: P.youtube.description })) chk(k, v);
+  } else {
+    if (!P.instagram || !P.tiktok) throw new Error("short.publish needs `instagram` and `tiktok` drafts for a vertical film (or set format: \"landscape\" for YouTube only)");
+    if (P.youtube.title.length >= 40) problems.push(`youtube title is ${P.youtube.title.length} characters (limit under 40)`);
+    if (P.instagram.hashtags.length > 5) problems.push("instagram: more than 5 hashtags");
+    if (P.tiktok.hashtags.length < 3 || P.tiktok.hashtags.length > 5) problems.push("tiktok: 3-5 hashtags");
+    md.push("## Instagram Reels", "", "Cover: `out/covers/instagram.png`", "", P.instagram.caption, "", tags(P.instagram.hashtags), "");
+    md.push("## TikTok", "", "Cover frame: `out/covers/tiktok.png`", "", P.tiktok.caption, "", tags(P.tiktok.hashtags), "");
+    md.push("## YouTube Shorts", "", "Cover: `out/covers/youtube.png`", "", `Title (${P.youtube.title.length} characters): ${P.youtube.title}`, "", P.youtube.description, "", tags(P.youtube.hashtags || []), "");
+    for (const [k, v] of Object.entries({ ig: P.instagram.caption, tt: P.tiktok.caption, ytTitle: P.youtube.title, ytDesc: P.youtube.description })) chk(k, v);
+  }
   // Never overwrite hand-written publish notes (full citations, reconstruction notes, cover choices, sendable lines): publish.md is
   // replaced only when it is missing or still carries the marker this step writes; otherwise the draft goes to publish.generated.md.
   const MARK = "<!-- written by short.mjs (publish step); delete this line before editing by hand, or the next run replaces the file -->";
@@ -249,7 +267,9 @@ await step("publish", [shortSha], [path.join(dir, "publish.md")], async () => {
 
 // 8. keyframe contact sheet (composited frames, what the render writes)
 await step("sheet", [shortSha, codeSha()], [path.join(out, "contact-sheet.png")], async () => {
-  const r = spawnSync("node", [path.join(ROOT, "toolkits/pixel-space/tools/short-frames.mjs"), dir, "--every", "2.4", "--cols", "10", "--sheet", "../contact-sheet.png"], { stdio: "inherit" });
+  // a frame every 2.4 s (25 frames for a minute); a longer film keeps the sheet near 25-50 frames
+  const every = Math.max(2.4, +(plan.duration / 50).toFixed(2));
+  const r = spawnSync("node", [path.join(ROOT, "toolkits/pixel-space/tools/short-frames.mjs"), dir, "--every", String(every), "--cols", FMT.id === "landscape" ? "6" : "10", "--sheet", "../contact-sheet.png"], { stdio: "inherit" });
   if (r.status !== 0) throw new Error("contact sheet failed");
 });
 

@@ -1,8 +1,10 @@
-// The brand layer of a short, drawn at OUTPUT resolution (1080x1920) after the pixel picture is upscaled.
+// The brand layer of a short, drawn at OUTPUT resolution after the pixel picture is upscaled: 1080x1920 for a
+// vertical film (Shorts, Reels, TikTok; the default) or 1920x1080 for a landscape one (YouTube), see FORMATS.
 // The world is pixel art; the words, the live number and the mark are crisp vector type over it.
 // It is generic: a channel hands in a `brand` object (colours, font families, its mark) and the film's plan
 // (runtime/shortplan.js); the hallmarks live here, as behaviour, never as pixels in the scenes:
-//   - the small mark top left; on-screen words (weight emphasis, margin 72 px, soft ink fade, no box);
+//   - the small mark top left; on-screen words (weight emphasis, a fixed margin, a soft ink fade behind them, no box,
+//     no band along the bottom edge);
 //   - the live number (mono, tracked label) with the accent square beside it as a cursor;
 //   - the square's pop-in at 0.3-0.6 s with a one-beat camera recoil of the picture;
 //   - the square's hop (with squash) when the number lands;
@@ -20,17 +22,60 @@
 import { beatAt, meterAt, formatMeter, HALLMARK } from "../runtime/shortplan.js";
 import { plateAtProblem } from "../runtime/beatsheet.js";
 
-export const OUT = { w: 1080, h: 1920 };
-/** Safe zones (px at 1080x1920) common to Instagram Reels, TikTok and YouTube Shorts: nothing important
- *  outside. Platform detail in skills/virality/*: top ~8% tabs and search, bottom ~22-26% caption and sound,
- *  right 14% from mid-height down (buttons). */
-export const SAFE = { x0: 72, x1: 1008 - 4, top: 160, bottom: 1480, rightButtonsFrom: 940, rightButtonsTopY: 880 };
-export const LAYOUT = {
-  margin: 72,
-  words: { size: 84, line: 100, maxW: 770, bottom: 1410, weight: 500, strong: 800 },
-  mark: { h: 112, cx: 72 + 33, cy: 222 },
-  meter: { right: 1008, numY: 336, size: 128, labelSize: 40, labelY: 214, sq: 68 },
+/**
+ * The two frame formats. A film picks one with `format` in short.js ("vertical" when unset).
+ *   vertical:  360x640 logical canvas x3 -> 1080x1920 (YouTube Shorts, Instagram Reels, TikTok).
+ *              Safe zones common to the three apps: top ~8% tabs and search, bottom ~22-26% caption and sound,
+ *              right 14% from mid-height down (buttons); platform detail in skills/virality/*.
+ *   landscape: 640x360 logical canvas x3 -> 1920x1080 (YouTube's ordinary player, any length).
+ *              The player draws its title along the top and its controls along the bottom while paused or hovered,
+ *              so the words keep clear of the top 90 px and the bottom 90 px; nothing covers the right side.
+ * `fade` lists [y, alpha] stops of the ink gradient behind the words: it rises behind them and falls back to clear,
+ * so the frame never has a dark band along its bottom edge. `top` is the soft shade behind the mark and the meter.
+ */
+export const FORMATS = {
+  vertical: {
+    id: "vertical", size: [360, 640], scale: 3, out: { w: 1080, h: 1920 },
+    safe: { x0: 72, x1: 1008 - 4, top: 160, bottom: 1480, rightButtonsFrom: 940, rightButtonsTopY: 880 },
+    layout: {
+      margin: 72,
+      words: { size: 84, line: 100, maxW: 770, bottom: 1410, weight: 500, strong: 800, src: 34, srcGap: 64 },
+      mark: { h: 112, cx: 72 + 33, cy: 222 },
+      meter: { right: 1008, numY: 336, size: 128, labelSize: 40, labelY: 214, sq: 68 },
+      close: { cy: 800, h: 560, win: 380, wordmark: 104, wordmarkGap: 170 },
+    },
+    fade: [[1000, 0], [1230, 0.36], [1490, 0.55], [1760, 0]],
+    top: 380,
+  },
+  landscape: {
+    id: "landscape", size: [640, 360], scale: 3, out: { w: 1920, h: 1080 },
+    safe: { x0: 96, x1: 1824, top: 90, bottom: 990, rightButtonsFrom: 1824, rightButtonsTopY: 1080 },
+    layout: {
+      margin: 96,
+      words: { size: 72, line: 86, maxW: 1120, bottom: 910, weight: 500, strong: 800, src: 30, srcGap: 56 },
+      mark: { h: 100, cx: 96 + 30, cy: 150 },
+      meter: { right: 1824, numY: 236, size: 112, labelSize: 34, labelY: 128, sq: 60 },
+      close: { cy: 440, h: 440, win: 320, wordmark: 92, wordmarkGap: 140 },
+    },
+    fade: [[560, 0], [760, 0.34], [975, 0.52], [1080, 0.18]],
+    top: 300,
+  },
 };
+const FORMAT_ALIASES = {
+  vertical: "vertical", portrait: "vertical", shorts: "vertical", reels: "vertical", tiktok: "vertical", "9:16": "vertical",
+  landscape: "landscape", horizontal: "landscape", wide: "landscape", youtube: "landscape", "16:9": "landscape",
+};
+/** The format of a short (its `format` field, or a format id or alias); throws on an unknown one. */
+export function formatOf(x) {
+  const id = x == null ? "vertical" : typeof x === "string" ? x : x.format ?? "vertical";
+  const k = FORMAT_ALIASES[String(id).toLowerCase()];
+  if (!k) throw new Error(`unknown format "${id}" (use "vertical" for Shorts, Reels and TikTok, or "landscape" for YouTube)`);
+  return FORMATS[k];
+}
+// The vertical format's tables, under their old names (tools and films written before landscape existed import these).
+export const OUT = FORMATS.vertical.out;
+export const SAFE = FORMATS.vertical.safe;
+export const LAYOUT = FORMATS.vertical.layout;
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const E = {
@@ -95,8 +140,10 @@ export function markSquare(brand, cx, cy, height, stroke = 0.52) {
 
 export function makeOverlay(plan, brand, opts = {}) {
   const { events: ev } = plan;
+  const FMT = formatOf(opts.format ?? plan.short?.format);
+  const OUT = FMT.out, LAYOUT = FMT.layout;
   // opts.art (optional, 2026-11-12, say-the-color): a film's own vector layer, art(ctx, { t, W, H, fonts, brand }), drawn in
-  // 1080x1920 picture space right over the upscaled picture (under the fade, words and meter), and carried with the picture
+  // output picture space (1080x1920 or 1920x1080) right over the upscaled picture (under the fade, words and meter), and carried with the picture
   // through the recoil and the close; it must be a pure function of t. Films without it are unchanged.
   const art = opts.art;
   // a beat's optional `plateAt` (runtime/beatsheet.js): its plate comes on that many seconds into the beat instead of on its first frame
@@ -112,7 +159,7 @@ export function makeOverlay(plan, brand, opts = {}) {
   const fontList = Object.values(F);
 
   function drawPicture(ctx, pic, s, cx, cy, smooth) {
-    // picture of logical size (pw, ph) scaled so that it covers a 1080x1920 frame when s = 1
+    // picture of logical size (pw, ph) scaled so that it covers the output frame when s = 1
     const w = OUT.w * s, h = OUT.h * s;
     ctx.imageSmoothingEnabled = !!smooth;
     ctx.drawImage(pic, cx - w / 2, cy - h / 2, w, h);
@@ -158,24 +205,23 @@ export function makeOverlay(plan, brand, opts = {}) {
     });
     // the source cue under the words (a few words, in the number's face)
     if (b.src) {
-      ctx.globalAlpha = a * 0.85; ctx.fillStyle = paper; ctx.font = `500 34px "${F.number.family}"`;
-      tracked(ctx, b.src, LAYOUT.margin, yBottom + 64 + rise, 3);
+      ctx.globalAlpha = a * 0.85; ctx.fillStyle = paper; ctx.font = `500 ${L.src}px "${F.number.family}"`;
+      tracked(ctx, b.src, LAYOUT.margin, yBottom + L.srcGap + rise, 3);
     }
     ctx.restore();
   }
 
   function fade(ctx, t, a) {
-    // the soft ink fade under the words (a gradient, never a box)
-    const g = ctx.createLinearGradient(0, 1000, 0, 1560);
-    g.addColorStop(0, "rgba(18,17,16,0)");
-    g.addColorStop(0.55, "rgba(18,17,16,0.38)");
-    g.addColorStop(1, "rgba(18,17,16,0.62)");
-    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(0, 1000, OUT.w, 920); ctx.restore();
-    ctx.save(); ctx.globalAlpha = a * 0.62; ctx.fillStyle = ink; ctx.fillRect(0, 1560, OUT.w, 360); ctx.restore();
-    const g2 = ctx.createLinearGradient(0, 0, 0, 380);
+    // the soft ink fade behind the words (a gradient that rises behind them and falls back to clear: never a box, never
+    // a band along the bottom edge), and the soft shade behind the mark and the meter
+    const st = FMT.fade, y0 = st[0][0], y1 = st[st.length - 1][0];
+    const g = ctx.createLinearGradient(0, y0, 0, y1);
+    for (const [y, al] of st) g.addColorStop((y - y0) / (y1 - y0), `rgba(18,17,16,${al})`);
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(0, y0, OUT.w, y1 - y0); ctx.restore();
+    const g2 = ctx.createLinearGradient(0, 0, 0, FMT.top);
     g2.addColorStop(0, "rgba(18,17,16,0.5)");
     g2.addColorStop(1, "rgba(18,17,16,0)");
-    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = g2; ctx.fillRect(0, 0, OUT.w, 380); ctx.restore();
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = g2; ctx.fillRect(0, 0, OUT.w, FMT.top); ctx.restore();
   }
 
   function meter(ctx, t, a) {
@@ -241,7 +287,8 @@ export function makeOverlay(plan, brand, opts = {}) {
     const cs = ev.closeScale ?? 1;                     // close.scale: 1 = the full 3.35 s collapse
     const c = (t - ev.closeStart) / cs;
     const MK = LAYOUT.mark;
-    const big = { cx: OUT.w / 2, cy: 800, h: 560 };
+    const CL = LAYOUT.close;
+    const big = { cx: OUT.w / 2, cy: CL.cy, h: CL.h };
     if (c < 0 || c >= 2.15 + 1.2) {
       // the ordinary frame (and the last moments of the loop-back, which equal frame one)
       const k = c >= 0 ? seg(t, ev.closeStart + 3.35 * cs, ev.duration - 0.02) : 1;
@@ -260,7 +307,7 @@ export function makeOverlay(plan, brand, opts = {}) {
       return;
     }
     // ----- the close -----
-    const S = 380, win = { cx: OUT.w / 2, cy: 800 };
+    const S = CL.win, win = { cx: OUT.w / 2, cy: CL.cy };
     const sqT = markSquare(brand, big.cx, big.cy, big.h);
     const rim = 12;
     const uiA = 1 - seg(c, 0, 0.25);
@@ -310,9 +357,9 @@ export function makeOverlay(plan, brand, opts = {}) {
       ctx.restore();
       const wa = E.out(seg(c, 1.2, 1.6));
       ctx.save(); ctx.globalAlpha = wa; ctx.fillStyle = paper; ctx.textBaseline = "alphabetic";
-      ctx.font = `600 104px "${F.display.family}"`;
+      ctx.font = `600 ${CL.wordmark}px "${F.display.family}"`;
       const w = ctx.measureText(brand.wordmark).width;
-      ctx.fillText(brand.wordmark, OUT.w / 2 - w / 2, big.cy + big.h / 2 + 170 - (1 - wa) * 16);
+      ctx.fillText(brand.wordmark, OUT.w / 2 - w / 2, big.cy + big.h / 2 + CL.wordmarkGap - (1 - wa) * 16);
       ctx.restore();
     } else {
       // return to frame one: the mark flies to its corner, the picture grows back out of the square
@@ -331,15 +378,15 @@ export function makeOverlay(plan, brand, opts = {}) {
       mark(ctx, 1, mx, my, mh);
       const wa = 1 - seg(c, 2.15, 2.5);
       if (wa > 0) {
-        ctx.save(); ctx.globalAlpha = wa; ctx.fillStyle = paper; ctx.font = `600 104px "${F.display.family}"`;
+        ctx.save(); ctx.globalAlpha = wa; ctx.fillStyle = paper; ctx.font = `600 ${CL.wordmark}px "${F.display.family}"`;
         const w = ctx.measureText(brand.wordmark).width;
-        ctx.fillText(brand.wordmark, OUT.w / 2 - w / 2, big.cy + big.h / 2 + 170);
+        ctx.fillText(brand.wordmark, OUT.w / 2 - w / 2, big.cy + big.h / 2 + CL.wordmarkGap);
         ctx.restore();
       }
     }
   }
 
-  return { size: [OUT.w, OUT.h], fonts: fontList, draw, brand, art };
+  return { size: [OUT.w, OUT.h], format: FMT.id, layout: LAYOUT, safe: FMT.safe, fonts: fontList, draw, brand, art };
 }
 
-export const meta = [{ id: "shortbrand", note: "output-resolution brand layer for shorts: words, live number + square, mark, recoil, hop, close" }];
+export const meta = [{ id: "shortbrand", note: "output-resolution brand layer for shorts, vertical or landscape: words, live number + square, mark, recoil, hop, close" }];

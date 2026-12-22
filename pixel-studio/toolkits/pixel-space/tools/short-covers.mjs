@@ -1,9 +1,12 @@
 #!/usr/bin/env node
-// Covers for a short, one per platform at its cover size (all 9:16, 1080x1920): the film's best frame full bleed (graded picture,
-// no words), the lowercase question bottom-left in the display face ending in the brand mark (its square at least 14 px on a
-// 360 px tile = 42 px at 1080), a soft ink fade, never a box. Each platform places the block clear of its own UI.
+// Covers for a short, one per platform at its cover size: the film's best frame full bleed (graded picture, no words), the
+// lowercase question bottom-left in the display face ending in the brand mark (its square at least 14 px on the small tile),
+// a soft ink fade, never a box. Each platform places the block clear of its own UI.
+//   vertical film (9:16, 1080x1920): out/covers/{instagram,tiktok,youtube}.png, instagram-grid-preview.png (the 3:4 centre
+//     crop) and a 360 px wide tile test each;
+//   landscape film (16:9, YouTube): out/covers/youtube.png (1920x1080), youtube-1280.png (1280x720, the thumbnail upload size)
+//     and a 480 px wide tile test (about a full-width thumbnail on a phone).
 //   node toolkits/pixel-space/tools/short-covers.mjs films/<channel>/<slug> [--at 6.5]
-// Writes out/covers/{instagram,tiktok,youtube}.png, instagram-grid-preview.png (the 3:4 centre crop) and a 360 px tile test.
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -19,6 +22,11 @@ export const COVER_SIZES = {
   tiktok: { w: 1080, h: 1920, bottom: 1470, note: "above the caption and sound row, left of the buttons" },
   youtube: { w: 1080, h: 1920, bottom: 1500, note: "above the Shorts title and channel row" },
 };
+// A landscape film's one cover: YouTube's thumbnail. The bottom-right corner carries the video's length, so the block keeps
+// to the left and ends above it.
+export const COVER_SIZES_LANDSCAPE = {
+  youtube: { w: 1920, h: 1080, bottom: 930, maxW: 1180, markH: 470, size: 132, tileW: 480, small: { w: 1280, h: 720 }, note: "left of and above the length badge in the bottom-right corner" },
+};
 
 export async function makeCovers(dir, { at = null, log = console.log } = {}) {
   const abs = path.resolve(dir);
@@ -26,6 +34,8 @@ export async function makeCovers(dir, { at = null, log = console.log } = {}) {
   const shortMod = (await import(pathToFileURL(path.join(abs, "short.js")).href)).default;
   const brandMod = (await import(pathToFileURL(path.join(abs, "film.js")).href)).default.overlay.brand;
   const comp = await makeCompositor(film);
+  const [OW, OH] = film.overlay?.size ?? [film.W * film.scale, film.H * film.scale];
+  const sizes = OW > OH ? COVER_SIZES_LANDSCAPE : COVER_SIZES;
   const t = at ?? shortMod.cover?.at ?? film.duration * 0.15;
   const pic = comp.picture(Math.round(t * film.fps));
   const q = (shortMod.question || shortMod.title).replace(/\?$/, "").trim();
@@ -33,21 +43,21 @@ export async function makeCovers(dir, { at = null, log = console.log } = {}) {
   const out = path.join(abs, "out", "covers");
   fs.mkdirSync(out, { recursive: true });
   const report = [];
-  for (const [name, S] of Object.entries(COVER_SIZES)) {
+  for (const [name, S] of Object.entries(sizes)) {
     const c = createCanvas(S.w, S.h), x = c.getContext("2d");
     x.imageSmoothingEnabled = false;
-    // full-bleed picture, integer-scaled crop of the 360x640 canvas
+    // full-bleed picture: the logical canvas, integer-scaled
     x.drawImage(pic, 0, 0, S.w, S.h);
     // a film's own vector layer (kit/shortbrand.js opts.art), when it has one, sits on the picture as in the film
-    if (film.overlay?.art) { x.save(); x.scale(S.w / 1080, S.h / 1920); film.overlay.art(x, { t, W: 1080, H: 1920, fonts: brandMod.fonts, brand: brandMod }); x.restore(); }
+    if (film.overlay?.art) { x.save(); x.scale(S.w / OW, S.h / OH); film.overlay.art(x, { t, W: OW, H: OH, fonts: brandMod.fonts, brand: brandMod }); x.restore(); }
     // block layout: wrap the question so the last line plus the mark fits
-    const markH = 360;
+    const markH = S.markH ?? 360;
     const mw = markH * 0.589;                  // mark width (box 2.52 R over 4.28 R)
-    const maxW = S.w - 72 * 2 - mw - 40;     // the mark stands to the right of the text block, bottom-aligned
+    const maxW = S.maxW ?? S.w - 72 * 2 - mw - 40;     // the mark stands to the right of the text block, bottom-aligned
     const words = q.split(/\s+/);
     // 2026-11-13 (hummingbird-pee): a single word wider than maxW ("hummingbirds") ran into the mark; shrink the type until every
     // line fits (unchanged for questions that already fit at 124 px)
-    let size = 124, lineH = 134, lines = [];
+    let size = S.size ?? 124, lineH = Math.round(size * 1.08), lines = [];
     for (let k = 0; k < 8; k++) {
       x.font = `600 ${size}px "${F}"`;
       lines = []; let cur = "";
@@ -73,15 +83,20 @@ export async function makeCovers(dir, { at = null, log = console.log } = {}) {
     const mcy = lastBase + 22 - markH / 2;
     const { R } = brandMod.drawMark(x, mcx, mcy, markH, { fg: brandMod.paper, acc: brandMod.accent });
     const sq = 0.52 * R;
-    const tile = createCanvas(360, 640); const tx = tile.getContext("2d"); tx.imageSmoothingEnabled = true; tx.drawImage(c, 0, 0, 360, 640);
+    const tileW = S.tileW ?? 360, tileH = Math.round(S.h * tileW / S.w);
+    const tile = createCanvas(tileW, tileH); const tx = tile.getContext("2d"); tx.imageSmoothingEnabled = true; tx.drawImage(c, 0, 0, tileW, tileH);
     fs.writeFileSync(path.join(out, `${name}.png`), c.toBuffer("image/png"));
-    fs.writeFileSync(path.join(out, `${name}-tile-360.png`), tile.toBuffer("image/png"));
+    fs.writeFileSync(path.join(out, `${name}-tile-${tileW}.png`), tile.toBuffer("image/png"));
+    if (S.small) {
+      const sm = createCanvas(S.small.w, S.small.h), sx = sm.getContext("2d"); sx.imageSmoothingEnabled = true; sx.drawImage(c, 0, 0, S.small.w, S.small.h);
+      fs.writeFileSync(path.join(out, `${name}-${S.small.w}.png`), sm.toBuffer("image/png"));
+    }
     if (name === "instagram") {
       const g2 = createCanvas(1080, 1440); g2.getContext("2d").drawImage(c, 0, -240);
       fs.writeFileSync(path.join(out, "instagram-grid-preview.png"), g2.toBuffer("image/png"));
     }
-    const sqTile = sq / 3, inside = lastBase + 40 <= S.bottom + 60;
-    report.push(`${name}: ${S.w}x${S.h}, square ${sq.toFixed(0)} px (${sqTile.toFixed(1)} px on a 360 tile ${sqTile >= 14 ? "ok" : "TOO SMALL"}), lines ${lines.length}, block bottom ${bottom} (${S.note})`);
+    const sqTile = sq * tileW / S.w, inside = lastBase + 40 <= S.bottom + 60;
+    report.push(`${name}: ${S.w}x${S.h}, square ${sq.toFixed(0)} px (${sqTile.toFixed(1)} px on a ${tileW} px tile ${sqTile >= 14 ? "ok" : "TOO SMALL"}), lines ${lines.length}, block bottom ${bottom} (${S.note})`);
     if (sqTile < 14 || !inside) throw new Error(`cover ${name}: ${report[report.length - 1]}`);
   }
   log(report.join("\n"));

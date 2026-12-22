@@ -8,9 +8,10 @@ import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
 const W = 94, H = 84;
-// crop x 72..1008, y 440..1280 of the 1080x1920 master, scaled to 94x84
+// crop the middle of the master, clear of the plates and the meter (x 72..1008, y 440..1280 of a 1080x1920 master; the same
+// fractions of a 1920x1080 one), scaled to 94x84
 export function sampleFrames(mp4, every = 0.5) {
-  const r = spawnSync("ffmpeg", ["-v", "error", "-i", mp4, "-vf", `fps=${1 / every},crop=936:840:72:440,scale=${W}:${H}:flags=area`, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], { maxBuffer: 1 << 28 });
+  const r = spawnSync("ffmpeg", ["-v", "error", "-i", mp4, "-vf", `fps=${1 / every},crop=trunc(iw*936/1080):trunc(ih*840/1920):trunc(iw*72/1080):trunc(ih*440/1920),scale=${W}:${H}:flags=area`, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], { maxBuffer: 1 << 28 });
   if (r.status !== 0) throw new Error("ffmpeg could not sample " + mp4);
   const n = W * H * 3, out = [];
   for (let i = 0; i + n <= r.stdout.length; i += n) out.push(r.stdout.subarray(i, i + n));

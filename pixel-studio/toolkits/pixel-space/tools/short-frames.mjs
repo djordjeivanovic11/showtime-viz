@@ -2,7 +2,7 @@
 // Composited stills of a short (picture + grade + brand overlay, exactly what the render writes) and a contact sheet.
 //   node toolkits/pixel-space/tools/short-frames.mjs <film> --at 0,0.5,3.2 [--out dir] [--sheet name.png] [--cols 6]
 //   node toolkits/pixel-space/tools/short-frames.mjs <film> --every 3          # one frame every 3 s
-//   node toolkits/pixel-space/tools/short-frames.mjs <film> --logical          # the bare graded 360x640 picture instead
+//   node toolkits/pixel-space/tools/short-frames.mjs <film> --logical          # the bare graded logical picture (360x640 or 640x360) instead
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -29,7 +29,9 @@ for (const t of times) {
   cells.push({ t, c: cc });
 }
 const cols = Number(A.cols || Math.min(times.length, 6));
-const cw = A.logical ? 180 : 270, ch = A.logical ? 320 : 480;
+// sheet cells: a quarter of the output frame (270x480 vertical, 480x270 landscape); half the logical picture with --logical
+const wide = film.W > film.H;
+const cw = A.logical ? film.W / 2 : wide ? 480 : 270, ch = A.logical ? film.H / 2 : wide ? 270 : 480;
 const rows = Math.ceil(cells.length / cols);
 const sheet = createCanvas(cols * cw, rows * (ch + 22)), x = sheet.getContext("2d");
 x.fillStyle = "#222"; x.fillRect(0, 0, sheet.width, sheet.height);

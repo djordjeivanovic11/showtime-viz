@@ -6,7 +6,7 @@
 //   --layout   wide (default, 16:9: the vertical frame at left, the rest a darkened pixelated wash of the same frame in the
 //              film's own grade, the beat's spoken line in the words face, a mono time code) | portrait (9:16, the frame full bleed)
 //   --every s  one slide every s seconds instead of one per beat (the denser frame-by-frame show)
-//   --clips    PPTX only: cut each slide's segment from out/film.mp4 (video + audio, H.264/AAC, 720x1280) and embed it on
+//   --clips    PPTX only: cut each slide's segment from out/film.mp4 (video + audio, H.264/AAC, 720x1280; 1280x720 for a landscape film) and embed it on
 //              the slide with the keyframe as its poster. Files get large; the clips are deleted after the deck is written.
 //   --text image  PPTX wide: bake the words into the slide picture instead of native text (the brand fonts then show on any machine)
 //   --out dir  default <film>/out/show
@@ -48,6 +48,10 @@ const { film, dir: abs, slug } = await loadFilm(dir);
 const comp = await makeCompositor(film);
 if (!comp) throw new Error("this film has no overlay (not a short)");
 const brand = film.overlay.brand;
+// a landscape film (format: "landscape", 1920x1080) already has the slide's shape: each wide slide is its frame, full bleed,
+// and the spoken line goes in the notes (as in the portrait layout of a vertical film)
+const LAND = film.overlay.size[0] > film.overlay.size[1];
+if (LAND && LAYOUT === "portrait") { console.error("this is a landscape film: its show is --layout wide"); process.exit(2); }
 const short = (await import(pathToFileURL(path.join(abs, "short.js")).href)).default;
 const plan = planOf(short);
 const ev = plan.events;
@@ -193,6 +197,13 @@ async function composeSlide(it) {
   it.frameCanvas = frame;
   if (LAYOUT === "portrait") {
     it.bare = frame; it.full = frame; it.texts = [];
+    return;
+  }
+  if (LAND) {
+    const full = createCanvas(S.W, S.H), fx = full.getContext("2d");
+    fx.imageSmoothingEnabled = true; fx.imageSmoothingQuality = "high";
+    fx.drawImage(frame, 0, 0, S.W, S.H);
+    it.bare = full; it.full = full; it.texts = [];
     return;
   }
   const bare = createCanvas(S.W, S.H), bx = bare.getContext("2d");
@@ -357,11 +368,11 @@ if (wantPptx) {
     if (A.clips && s.seg) {
       const out = path.join(clipDir, `clip-${String(s.n).padStart(2, "0")}.mp4`);
       const r = spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(abs, "out", "film.mp4"), "-ss", s.seg[0].toFixed(3), "-t", (s.seg[1] - s.seg[0]).toFixed(3),
-        "-vf", "scale=720:1280:flags=lanczos", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", "-r", "60", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out]);
+        "-vf", LAND ? "scale=1280:720:flags=lanczos" : "scale=720:1280:flags=lanczos", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", "-r", "60", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out]);
       if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr}`);
       clipBytes += fs.statSync(out).size;
-      const poster = createCanvas(540, 960); poster.getContext("2d").drawImage(s.frameCanvas, 0, 0, 540, 960);
-      const box = LAYOUT === "wide" ? { x: inch(FX), y: 0, w: inch(FW_), h: hIn } : { x: 0, y: 0, w: wIn, h: hIn };
+      const poster = LAND ? createCanvas(960, 540) : createCanvas(540, 960); poster.getContext("2d").drawImage(s.frameCanvas, 0, 0, poster.width, poster.height);
+      const box = LAYOUT === "wide" && !LAND ? { x: inch(FX), y: 0, w: inch(FW_), h: hIn } : { x: 0, y: 0, w: wIn, h: hIn };
       sl.addMedia({ type: "video", path: out, cover: `data:image/jpeg;base64,${jpeg(poster, 90).toString("base64")}`, ...box });
     }
     sl.addNotes(notesOf(s));

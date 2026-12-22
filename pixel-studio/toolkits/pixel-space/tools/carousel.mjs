@@ -204,6 +204,7 @@ export async function makeCarousel(dir, { specPath = "carousel.json", init = fal
   const { spec, warnings } = parseSpec(fs.readFileSync(sp, "utf8"));
   warnings.forEach((w) => log("WARN " + w));
   const { film } = await loadFilm(abs);
+  if (film.W > film.H) throw new Error("carousel: an Instagram carousel is cut from a vertical film's picture; this film is landscape (format: \"landscape\")");
   const brand = (await import(pathToFileURL(path.join(abs, "film.js")).href)).default.overlay.brand;
   const comp = await makeCompositor(film);
   const { createCanvas } = require("@napi-rs/canvas");

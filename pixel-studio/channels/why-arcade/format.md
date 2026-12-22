@@ -2,6 +2,9 @@
 
 The format every Why Arcade film follows: about 60 seconds, vertical, one question, one live number, two turns, a seamless loop, music and effects from frame one, and a light narrator (Annika) who gives the reaction and the "because" without reading the plates. Plates stay short labels (claim, question, label, number) so the film still works muted; the narrator carries the reaction and the because. Music, effects and the "Whaaaat?" stay.
 
+This is one channel's choice. The toolkit is not limited to it: a film can be landscape for YouTube
+(`format: "landscape"` in short.js, 1920x1080) and any length (the beats set it).
+
 Some numbers below are SET targets (our decision, to test), not facts about the world: change one only when your own results say so. Never take from another channel: their name or "8-bit", VCR words, plate box, characters, topics-as-a-list, or wording.
 
 ## 1. The share-first cut: this overrides section 2 where they differ

@@ -1,14 +1,17 @@
 ---
 name: pixel-film
-description: Make a finished 60-second vertical film (1080x1920, 60 fps, MP4) from a "why" question - lit and 3D pixel art drawn in code, one exact sourced number, a light ElevenLabs narrator, music and sound effects. Covers the whole pipeline - research and claim ledger, beat sheet (short.js), scenes in code, voice and music (a free dry run and credit estimate before any spend), render with toolkits/pixel-space/tools/short.mjs, checks, covers and caption drafts, review. Use when asked to make a pixel film or short about a topic, or to run a batch of them.
+description: Make a finished film (MP4, 60 fps; vertical 1080x1920 for Shorts, Reels and TikTok, or landscape 1920x1080 for YouTube; any length) from a "why" question - lit and 3D pixel art drawn in code, one exact sourced number, a light ElevenLabs narrator, music and sound effects. Covers the whole pipeline - research and claim ledger, beat sheet (short.js), scenes in code, voice and music (a free dry run and credit estimate before any spend), render with toolkits/pixel-space/tools/short.mjs, checks, covers and caption drafts, review. Use when asked to make a pixel film or short about a topic, or to run a batch of them.
 ---
 
 # Pixel film
 
-Turn one "why" question into a 60-second vertical film: a researched, honest answer with one exact number,
+Turn one "why" question into a film: a researched, honest answer with one exact number,
 told in one committed pixel-art world, where something is always happening, information is drawn into the
 world, and sound carries half the emotion. The film is made of code: every frame is a pure function of its
-index, drawn in lit and 3D pixel art on a 360x640 logical canvas and upscaled 3x to 1080x1920.
+index, drawn in lit and 3D pixel art on a 360x640 logical canvas and upscaled 3x to 1080x1920 (vertical, the
+default), or on a 640x360 canvas upscaled 3x to 1920x1080 when `short.js` sets `format: "landscape"` (YouTube).
+The film is as long as its beats add up to: about a minute is the example channel's habit, not a limit. Ask the
+owner which platform and length they want when the request does not say; a YouTube film is landscape.
 
 **The house quality bar** ([references/showtime-standard.md](references/showtime-standard.md)) applies to every
 film: a stranger understands it on one pass with the sound off, and is entertained every second. The topic is
@@ -71,7 +74,7 @@ running the studio: you.
 6. **Sound** (`score-and-sfx`; every film has sound): `audio/sound.json` cue sheet, a free dry run with a credit
    estimate, the owner's yes, then music per film and effects, mixed to `audio/mix.wav` at -14 LUFS.
 7. **Build and render:** `node toolkits/pixel-space/tools/short.mjs <film>` runs the timing plan, the sound mix,
-   the render (1080x1920, 60 fps), checks, covers, caption drafts and a contact sheet. It is cached per step,
+   the render (1080x1920 or 1920x1080, 60 fps), checks, covers, caption drafts and a contact sheet. It is cached per step,
    never posts and never spends.
 8. **QA and screening:** the qa.md checklist, then the final screening by the review panel with sound on and
    off. State `AUDIO NOT HEARD` when the environment cannot perceive it. Fix failures and re-render (only

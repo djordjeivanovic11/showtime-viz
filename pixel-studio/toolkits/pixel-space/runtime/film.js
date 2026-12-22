@@ -9,6 +9,8 @@
 //   480x270 x8 and 640x360 x6 -> 3840x2160 (16:9 films, the default)
 //   270x480 x4, 360x640 x3    -> 1080x1920 (9:16 Shorts, re-composed natively;
 //                                YouTube takes Shorts at up to 1080p; 360x640 is the lit-pixel short)
+//   640x360 x3 with out: [1920, 1080] -> 1920x1080 (the lit-pixel short in landscape, for YouTube; kit/short.js)
+// def.out ([w, h]) names the output size when a canvas has more than one (640x360 is 4K at x6, 1080p at x3).
 //
 // A sequence's `enter` describes the transition from the previous one:
 //   { kind, dur: "1.2s", ease: "inOutCubic", align: "start" | "center" | "end", ...kind options }
@@ -39,7 +41,7 @@ export function compileFilm(def, timingJson, opts = {}) {
   const [W, H] = def.size || [480, 270];
   const known = SIZES[`${W}x${H}`];
   const scale = def.scale || (known ? known.scale : 3840 / W);
-  const [outW, outH] = known?.out || [3840, 2160];
+  const [outW, outH] = def.out || known?.out || [3840, 2160];
   // def.overlay (kit/shortbrand.js): a pass at OUTPUT resolution composited after the integer upscale
   // (crisp vector words, the live number, the mark). The renderer then writes output-size frames.
   if (W * scale !== outW || H * scale !== outH) throw new Error(`film: ${W}x${H} x${scale} does not upscale exactly to ${outW}x${outH}`);

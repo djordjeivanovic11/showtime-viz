@@ -247,8 +247,9 @@ Finally the canvas is scaled up exactly three times to 1080x1920, each pixel bec
 the live number and the brand mark (a question mark whose dot is a vermilion square) are drawn on top at full
 resolution as vector type, so the word "bubble" on screen is sharp while the shrimp behind it is pixel art.
 
-The brand layer also draws the dark band described at the top of this post along the bottom of every frame, under
-the platforms' text, and keeps the film's own words above it.
+During the experiments the brand layer also drew the dark band described at the top of this post along the bottom of
+every frame, under the platforms' text, and kept the film's own words above it. The band has since been removed: the
+soft shade behind the words now clears before the frame's edge.
 
 ![How one frame is made, in seven stages: depth, surface normals, flat colour, light in three shades, shine fog
 and outline, rays bloom and grade, then the 3x upscale with vector text.](figures/fig02_one_frame.png)
