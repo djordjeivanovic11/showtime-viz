@@ -212,7 +212,7 @@ def scoring_worktree(root):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--no-worktree", action="store_true", help="skip policy_check and beatsheet --check")
-    ap.add_argument("--worktree-root", default="~/cs2680-worktrees")
+    ap.add_argument("--worktree-root", default="~/showtime-worktrees")
     args = ap.parse_args()
     ts = [C.load_json(os.path.join(rd, "transcript.json")) for rd in C.run_dirs()]
     ts = [t for t in ts if t]

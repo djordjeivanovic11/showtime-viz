@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Summarize the picture test: films made, spec, cost, time and scores per setup; draw the comparison figure.
 
-Reads runs.csv, the key (~/cs2680-private/video-key.csv, or ratings/key.csv once ratings are in),
+Reads runs.csv, the key (~/showtime-private/video-key.csv, or ratings/key.csv once ratings are in),
 ratings/model_scores.csv and, when filled in, ratings/sheet.csv (the owner's blind scores).
 Writes RESULTS.md, results_by_arm.csv and ../../blog/figures/fig20_picture_test.png.
 
@@ -12,7 +12,7 @@ import csv, os, statistics as st, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 R = os.path.join(HERE, "ratings")
-KEYS = [os.path.join(R, "key.csv"), os.path.expanduser("~/cs2680-private/video-key.csv")]
+KEYS = [os.path.join(R, "key.csv"), os.path.expanduser("~/showtime-private/video-key.csv")]
 ARMS = ["plugin", "long", "short"]
 NAMES = {"plugin": "with the plugin", "long": "long prompt, no plugin", "short": "short prompt, no plugin"}
 MODEL_ITEMS = ["looks_3d_pixel_art", "shapes_anatomy", "explains_question", "would_post"]

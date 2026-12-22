@@ -5,21 +5,21 @@ For every run with a film it writes, under eval/video/ratings/:
   blind/<id>.mp4        the film, muted, renamed to a random id
   blind/<id>-sheet.png  eight stills at 5%, 17%, ... 93% of its length, in a 4x2 grid
   sheet.csv             one row per film for the owner's scores (1-5) and a rank per question
-The key (id -> run) goes to ~/cs2680-private/video-key.csv, outside the repo, until the ratings are in.
+The key (id -> run) goes to ~/showtime-private/video-key.csv, outside the repo, until the ratings are in.
 
   python3 -I eval/video/make_blind.py
 """
 import csv, hashlib, os, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.expanduser("~/cs2680-video")
+ROOT = os.path.expanduser("~/showtime-video")
 OUT = os.path.join(HERE, "ratings")
-KEY = os.path.expanduser("~/cs2680-private/video-key.csv")
+KEY = os.path.expanduser("~/showtime-private/video-key.csv")
 ITEMS = ["looks_3d_pixel_art", "shapes_anatomy", "motion_camera", "explains_question", "would_post"]
 
 
 def blind_id(run_id):
-    return hashlib.sha256(f"cs2680-video-2680-{run_id}".encode()).hexdigest()[:6]
+    return hashlib.sha256(f"showtime-video-2680-{run_id}".encode()).hexdigest()[:6]
 
 
 def main():

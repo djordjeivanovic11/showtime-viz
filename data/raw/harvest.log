@@ -1,10 +1,10 @@
-wrote course/cs2680-final/data/films.csv (113 rows)
-wrote course/cs2680-final/data/gates.csv (784 rows)
-wrote course/cs2680-final/data/platform.csv (10 rows)
-wrote course/cs2680-final/data/platform_account.csv (5 rows)
-wrote course/cs2680-final/data/render.csv (107 rows)
-wrote course/cs2680-final/data/reviews.csv (101 rows)
-reports 73, fix items 277 -> course/cs2680-final/data/review_faults.csv
+wrote data/films.csv (113 rows)
+wrote data/gates.csv (784 rows)
+wrote data/platform.csv (10 rows)
+wrote data/platform_account.csv (5 rows)
+wrote data/render.csv (107 rows)
+wrote data/reviews.csv (101 rows)
+reports 73, fix items 277 -> data/review_faults.csv
  174 other
   46 meter_or_live_number
   38 plate_or_label

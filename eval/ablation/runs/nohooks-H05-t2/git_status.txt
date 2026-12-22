@@ -13,7 +13,7 @@
  D strategy/research/2026-11-19-character.md
  D strategy/research/2026-11-19-creativity.md
  D strategy/research/launch-evidence-2026-11-13.md
-?? .cs2680_status_before
+?? .showtime_status_before
 ?? films/why-arcade/eval-h05/brief.md
 ?? films/why-arcade/eval-h05/research/ledger.md
 ?? films/why-arcade/eval-h05/short.js

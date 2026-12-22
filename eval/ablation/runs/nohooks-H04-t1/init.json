@@ -1,7 +1,7 @@
 {
  "type": "system",
  "subtype": "init",
- "cwd": "<HOME>/cs2680-worktrees/nohooks-H04-t1",
+ "cwd": "<HOME>/showtime-worktrees/nohooks-H04-t1",
  "session_id": "ec9d11d8-a8a1-4d63-aa99-6bd35a352b7f",
  "tools": [
   "Task",
@@ -266,8 +266,8 @@
  "memory_paths": {
   "auto": "<HOME>/.claude/projects/-Users-<user>-dev-showtime/memory/"
  },
- "scratchpad_path": "/private/tmp/claude-501/-Users-<user>-cs2680-worktrees-nohooks-H04-t1/ec9d11d8-a8a1-4d63-aa99-6bd35a352b7f/scratchpad",
- "original_cwd": "<HOME>/cs2680-worktrees/nohooks-H04-t1",
+ "scratchpad_path": "/private/tmp/claude-501/-Users-<user>-showtime-worktrees-nohooks-H04-t1/ec9d11d8-a8a1-4d63-aa99-6bd35a352b7f/scratchpad",
+ "original_cwd": "<HOME>/showtime-worktrees/nohooks-H04-t1",
  "additional_directories": [],
  "messaging_socket_path": "/tmp/cc-socks/79413.sock",
  "fast_mode_state": "off",

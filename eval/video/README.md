@@ -52,7 +52,7 @@ API keys are stripped from every run's environment, so nothing paid can run.
 ## Files
 
 `run_video.py` (the runner), `prompts/`, `runs.csv` (one row per run), `runs/<run>/` (prompt, the saved session
-stream, the film and stills, copied from `~/cs2680-video/` after the runs), `ratings/` (blind ids and sheets).
+stream, the film and stills, copied from `~/showtime-video/` after the runs), `ratings/` (blind ids and sheets).
 
 ## What happened in the runs (added 6 December, after the runs)
 

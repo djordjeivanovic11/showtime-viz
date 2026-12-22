@@ -1,7 +1,7 @@
 {
  "type": "system",
  "subtype": "init",
- "cwd": "<HOME>/cs2680-worktrees/full-H02-t3",
+ "cwd": "<HOME>/showtime-worktrees/full-H02-t3",
  "session_id": "4f71ff10-b1b6-49f4-b7c5-1f37e5b226b5",
  "tools": [
   "Task",
@@ -266,8 +266,8 @@
  "memory_paths": {
   "auto": "<HOME>/.claude/projects/-Users-<user>-dev-showtime/memory/"
  },
- "scratchpad_path": "/private/tmp/claude-501/-Users-<user>-cs2680-worktrees-full-H02-t3/4f71ff10-b1b6-49f4-b7c5-1f37e5b226b5/scratchpad",
- "original_cwd": "<HOME>/cs2680-worktrees/full-H02-t3",
+ "scratchpad_path": "/private/tmp/claude-501/-Users-<user>-showtime-worktrees-full-H02-t3/4f71ff10-b1b6-49f4-b7c5-1f37e5b226b5/scratchpad",
+ "original_cwd": "<HOME>/showtime-worktrees/full-H02-t3",
  "additional_directories": [],
  "messaging_socket_path": "/tmp/cc-socks/52341.sock",
  "fast_mode_state": "off",

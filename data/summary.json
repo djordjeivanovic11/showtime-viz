@@ -436,7 +436,7 @@
    "machine": "Apple M2 Max",
    "cores": 12,
    "node": "v20.19.4",
-   "time_line": "node course/cs2680-final/scripts/frame_probe.mjs films/why-arcade/owl-head-27  179.48s user 3.67s system 33% cpu 9:01.07 total"
+   "time_line": "node scripts/frame_probe.mjs films/why-arcade/owl-head-27  179.48s user 3.67s system 33% cpu 9:01.07 total"
   },
   {
    "slug": "rain-smell",
@@ -455,7 +455,7 @@
    "machine": "Apple M2 Max",
    "cores": 12,
    "node": "v20.19.4",
-   "time_line": "node course/cs2680-final/scripts/frame_probe.mjs films/why-arcade/rain-smell   131.00s user 1.36s system 97% cpu 2:16.34 total"
+   "time_line": "node scripts/frame_probe.mjs films/why-arcade/rain-smell   131.00s user 1.36s system 97% cpu 2:16.34 total"
   }
  ],
  "reviews": {

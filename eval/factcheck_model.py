@@ -8,7 +8,7 @@
     python3 -I eval/compare.py --grader model             # the same test on model grades, labelled
 
 Input: scores/factcheck/reviewer_prompts/<blind_id>.txt (from `factcheck.py make`) and one answer key per question,
-<keys-dir>/<qid>*.md (default ~/cs2680-private/answer-keys, outside every worktree). A sheet whose key is missing is
+<keys-dir>/<qid>*.md (default ~/showtime-private/answer-keys, outside every worktree). A sheet whose key is missing is
 skipped and listed: the reviewer is never run without the key.
 
 Each review is one `claude -p` in an empty folder with --safe-mode, user plugins off, no MCP servers, web search and
@@ -75,7 +75,7 @@ def parse_sheet(text, bid):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--keys-dir", default="~/cs2680-private/answer-keys")
+    ap.add_argument("--keys-dir", default="~/showtime-private/answer-keys")
     ap.add_argument("--model", default=R.DEFAULT_MODEL)
     ap.add_argument("--effort", default="high")
     ap.add_argument("--budget", type=float, default=1.50, help="USD cap per review")
@@ -115,7 +115,7 @@ def main():
 
     os.makedirs(OUT, exist_ok=True)
     work = os.path.join(os.path.expanduser(R.DEFAULT_WORKTREE_ROOT if hasattr(R, "DEFAULT_WORKTREE_ROOT")
-                                           else "~/cs2680-worktrees"), "_factcheck")
+                                           else "~/showtime-worktrees"), "_factcheck")
     os.makedirs(work, exist_ok=True)
     new_log = not os.path.exists(LOG)
     for i, (bid, qid, pp, key) in enumerate(todo, 1):

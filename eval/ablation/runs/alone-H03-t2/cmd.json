@@ -29,7 +29,7 @@
   "--json-schema",
   "{\"type\": \"object\",\n \"properties\": {\n  \"title\": {\"type\": \"string\"},\n  \"beats\": {\"type\": \"array\", \"items\": {\"type\": \"object\",\n    \"properties\": {\"plate\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"say\": {\"type\": \"string\"}, \"picture\": {\"type\": \"string\"}},\n    \"required\": [\"plate\", \"say\", \"picture\"]}},\n  \"sources\": {\"type\": \"array\", \"items\": {\"type\": \"object\",\n    \"properties\": {\"claim\": {\"type\": \"string\"}, \"source\": {\"type\": \"string\"}}, \"required\": [\"claim\", \"source\"]}}},\n \"required\": [\"title\", \"beats\", \"sources\"]}\n"
  ],
- "cwd": "<HOME>/cs2680-worktrees/alone-H03-t2",
+ "cwd": "<HOME>/showtime-worktrees/alone-H03-t2",
  "removed": [],
  "prompt_file": "prompts/alone.txt"
 }

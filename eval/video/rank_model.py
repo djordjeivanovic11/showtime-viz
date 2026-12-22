@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(HERE, "ratings")
 BLIND = os.path.join(R, "blind")
-KEY = os.path.expanduser("~/cs2680-private/video-key.csv")
+KEY = os.path.expanduser("~/showtime-private/video-key.csv")
 CROP = "--crop" in sys.argv
 OUT = os.path.join(R, "model_ranks_crop.csv" if CROP else "model_ranks.csv")
 

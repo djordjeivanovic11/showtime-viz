@@ -54,7 +54,7 @@
   "Bash(curl*)",
   "Bash(npm *)"
  ],
- "cwd": "<HOME>/cs2680-worktrees/nogates-H01-t1",
+ "cwd": "<HOME>/showtime-worktrees/nogates-H01-t1",
  "removed": [
   "strategy/research",
   "skills/creativity/scripts/creative_check.py",

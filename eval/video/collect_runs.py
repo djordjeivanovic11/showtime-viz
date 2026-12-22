@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Copy each picture-test run's record from ~/cs2680-video/<run>/ into eval/video/runs/<run>/:
+"""Copy each picture-test run's record from ~/showtime-video/<run>/ into eval/video/runs/<run>/:
 prompt.txt and the saved session stream, gzipped (cli.jsonl.gz), with the images the session viewed omitted and each
-long tool output cut to its first 4,000 characters (the full streams stay in ~/cs2680-video/). The films themselves stay out of git (about
+long tool output cut to its first 4,000 characters (the full streams stay in ~/showtime-video/). The films themselves stay out of git (about
 200 MB each); their blinded copies are in ratings/blind/ locally, and their contact sheets are committed there.
 
   python3 -I eval/video/collect_runs.py
@@ -11,7 +11,7 @@ import gzip, json, os, re, shutil
 B64 = re.compile(r'"data":\s*"[A-Za-z0-9+/=]{200,}"')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.expanduser("~/cs2680-video")
+ROOT = os.path.expanduser("~/showtime-video")
 for run in sorted(os.listdir(ROOT)):
     src = os.path.join(ROOT, run)
     if not os.path.exists(os.path.join(src, "cli.jsonl")):

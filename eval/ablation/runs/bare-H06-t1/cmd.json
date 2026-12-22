@@ -55,7 +55,7 @@
   "Bash(npm *)",
   "--disable-slash-commands"
  ],
- "cwd": "<HOME>/cs2680-worktrees/bare-H06-t1",
+ "cwd": "<HOME>/showtime-worktrees/bare-H06-t1",
  "removed": [
   "strategy/research",
   ".claude",

@@ -1,7 +1,7 @@
 {
  "type": "system",
  "subtype": "init",
- "cwd": "<HOME>/cs2680-worktrees/alone-H03-t2",
+ "cwd": "<HOME>/showtime-worktrees/alone-H03-t2",
  "session_id": "ebc34040-1077-48d4-9719-fb1720a26fc2",
  "tools": [
   "StructuredOutput",
@@ -163,8 +163,8 @@
  "analytics_disabled": false,
  "product_feedback_disabled": true,
  "uuid": "c1aa732e-ff72-4271-9630-180be06a3b21",
- "scratchpad_path": "/private/tmp/claude-501/-Users-<user>-cs2680-worktrees-alone-H03-t2/ebc34040-1077-48d4-9719-fb1720a26fc2/scratchpad",
- "original_cwd": "<HOME>/cs2680-worktrees/alone-H03-t2",
+ "scratchpad_path": "/private/tmp/claude-501/-Users-<user>-showtime-worktrees-alone-H03-t2/ebc34040-1077-48d4-9719-fb1720a26fc2/scratchpad",
+ "original_cwd": "<HOME>/showtime-worktrees/alone-H03-t2",
  "additional_directories": [],
  "messaging_socket_path": "/tmp/cc-socks/72336.sock",
  "fast_mode_state": "off",

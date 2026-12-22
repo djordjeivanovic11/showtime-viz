@@ -105,7 +105,7 @@ grep -rliE "$P" strategy/research channels/why-arcade | wc -l
 
 ## Answer-key commitments
 
-Keys for H01-H06 were written to `~/cs2680-private/answer-keys/` on the author's machine and are withheld so the
+Keys for H01-H06 were written to `~/showtime-private/answer-keys/` on the author's machine and are withheld so the
 questions can be reused. SHA-256 of each key file, computed 2026-12-03 23:12 UTC before any grading:
 
 | ID | SHA-256 of the key file |

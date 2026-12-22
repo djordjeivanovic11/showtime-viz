@@ -151,7 +151,7 @@ def claude_cmd(arm, prompt, args):
 
 def child_env():
     env = {k: v for k, v in os.environ.items() if not SECRET_ENV.search(k)}
-    env["CLAUDE_CS2680_EVAL"] = "1"
+    env["CLAUDE_SHOWTIME_EVAL"] = "1"
     return env
 
 
@@ -206,7 +206,7 @@ def make_worktree(arm, run_id, args):
             hits = [i for i, l in enumerate(lines) if 'execFileSync("python3"' in l]
             if len(hits) != 1:
                 raise RuntimeError(f"nogates: expected one scanner call in {h}, found {len(hits)}")
-            lines[hits[0]] = '    return ""; // CS2680 nogates arm: scanner call removed\n'
+            lines[hits[0]] = '    return ""; // nogates arm: scanner call removed\n'
             open(fp, "w").write("".join(lines))
         for p in NOGATES_DELETE:
             if os.path.exists(os.path.join(path, p)):
@@ -216,7 +216,7 @@ def make_worktree(arm, run_id, args):
     if os.path.isdir(nm) and not os.path.exists(os.path.join(path, "node_modules")):
         os.symlink(nm, os.path.join(path, "node_modules"))
     base = sh(["git", "-C", path, "status", "--porcelain", "--untracked-files=all"])[1]
-    open(os.path.join(path, ".cs2680_status_before"), "w").write(base)
+    open(os.path.join(path, ".showtime_status_before"), "w").write(base)
     return path, removed
 
 
@@ -370,8 +370,8 @@ def one_run(row, q, args, cli_version):
             open(os.path.join(rd, "beats.json"), "w").write(o2)
         c3, o3, _ = sh(["git", "-C", cwd, "status", "--porcelain", "--untracked-files=all"])
         open(os.path.join(rd, "git_status.txt"), "w").write(o3)
-        before = set(open(os.path.join(cwd, ".cs2680_status_before")).read().splitlines())
-        skip = (f"films/why-arcade/{slug_for(row['qid'])}/", "node_modules", ".cs2680_status_before")
+        before = set(open(os.path.join(cwd, ".showtime_status_before")).read().splitlines())
+        skip = (f"films/why-arcade/{slug_for(row['qid'])}/", "node_modules", ".showtime_status_before")
         changed = [l for l in o3.splitlines() if l not in before and not l[3:].startswith(skip)]
         open(os.path.join(rd, "changed_outside_film.txt"), "w").write("\n".join(changed))
         outside = str(len(changed))
@@ -421,7 +421,7 @@ def main():
                     help="arm alone: ask the CLI for schema-checked JSON (default on)")
     ap.add_argument("--commit", default=C.FROZEN_COMMIT)
     ap.add_argument("--bare-example", default="eel-volts", help="the one example film the bare arm keeps")
-    ap.add_argument("--worktree-root", default="~/cs2680-worktrees")
+    ap.add_argument("--worktree-root", default="~/showtime-worktrees")
     ap.add_argument("--timeout-min", type=int, default=45)
     ap.add_argument("--keep-worktrees", action="store_true")
     ap.add_argument("--rerun", action="store_true", help="re-run runs already in runs.csv")

@@ -145,7 +145,7 @@ def main():
     ap.add_argument("--questions", default="H03,H04,H06")
     ap.add_argument("--arms", default=",".join(ARMS))
     ap.add_argument("--reps", type=int, default=1)
-    ap.add_argument("--root", default="~/cs2680-video")
+    ap.add_argument("--root", default="~/showtime-video")
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--model", default="claude-opus-5-5")
     ap.add_argument("--effort", default="high")

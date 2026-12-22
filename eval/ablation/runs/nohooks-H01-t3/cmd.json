@@ -54,7 +54,7 @@
   "Bash(curl*)",
   "Bash(npm *)"
  ],
- "cwd": "<HOME>/cs2680-worktrees/nohooks-H01-t3",
+ "cwd": "<HOME>/showtime-worktrees/nohooks-H01-t3",
  "removed": [
   "strategy/research",
   ".claude/settings.json:hooks"
